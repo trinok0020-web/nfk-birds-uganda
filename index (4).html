@@ -1,0 +1,3899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NFK Birds UG — Trusted Breeds, Happy Farm</title>
+<meta name="description" content="NFK Birds Uganda — Trusted breeds, happy farm. Ducks, geese, guineafowls, other birds, poultry, incubators, vet supplies & digital solutions. Call 0755608988 or WhatsApp 0768003510.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tlrgldugsglmcruyavka.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --bg: #0A0A0A;
+    --spider-black: #050507;
+    --bg-2: #111111;
+    --surface: #161616;
+    --surface-2: #1D1D1D;
+    --surface-3: #252525;
+    --border: #2A2A2A;
+    --border-soft: #1F1F1F;
+    --gold: #E5B83B;
+    --gold-2: #F5CC52;
+    --gold-3: #FFD76A;
+    --gold-dim: #B8963A;
+    --gold-soft: rgba(229,184,59,.14);
+    --text: #FFFFFF;
+    --text-2: #E6E6E6;
+    --muted: #9A9A9A;
+    --muted-2: #6F6F6F;
+    --green: #22C55E;
+    --red: #EF4444;
+    --purple: #8B5CF6;
+    --purple-soft: rgba(139,92,246,.16);
+    --blue: #3B82F6;
+    --blue-soft: rgba(59,130,246,.16);
+    --orange: #F97316;
+    --orange-soft: rgba(249,115,22,.16);
+    --radius: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --shadow: 0 20px 50px rgba(0,0,0,.6);
+    --ease: cubic-bezier(.4,0,.2,1);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 76px;
+  }
+  h1,h2,h3,h4 { font-family:'Outfit', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-.02em; color:var(--text); }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; cursor:pointer; border:none; background:none; color:inherit; text-align:inherit; }
+  input, textarea, select { font-family:inherit; }
+  img { display:block; max-width:100%; }
+  .container { max-width:1280px; margin:0 auto; padding:0 16px; }
+  .hidden { display:none !important; }
+
+  /* ============ WELCOME SPLASH ============ */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(229,184,59,.16) 0%, rgba(5,5,7,.92) 42%, #020203 78%),
+      linear-gradient(180deg, #060608 0%, #030304 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    transition: opacity .8s var(--ease), visibility .8s;
+  }
+  .splash::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(rgba(229,184,59,.08) 1px, transparent 1px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.018) 0 1px, transparent 1px 42px);
+    background-size: 34px 34px, 60px 60px, 60px 60px;
+    pointer-events:none;
+  }
+  .splash.hide { opacity:0; visibility:hidden; pointer-events:none; }
+  .splash-art {
+    position: relative;
+    width: min(400px, 82vw);
+    max-height: 52vh;
+    object-fit: contain;
+    filter: drop-shadow(0 0 34px rgba(229,184,59,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.9));
+    animation: splashPop .9s var(--ease) both, splashFloat 3.5s ease-in-out 1s infinite;
+  }
+  @keyframes splashPop {
+    from { opacity:0; transform: scale(.8) translateY(18px); }
+    to { opacity:1; transform: scale(1) translateY(0); }
+  }
+  @keyframes splashFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .splash-brand {
+    position: relative;
+    margin-top: 18px;
+    font-family:'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.35rem, 4vw, 2rem);
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 2px 18px rgba(229,184,59,.4);
+  }
+  .splash-brand span { color: var(--gold); }
+  .splash-tag {
+    position: relative;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .splash-bar-wrap {
+    position: relative;
+    margin-top: 26px;
+    width: min(260px, 70vw);
+    height: 4px;
+    background: rgba(255,255,255,.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .splash-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold-3), var(--gold));
+    border-radius: 10px;
+    animation: splashBar 5s linear forwards;
+  }
+  @keyframes splashBar { from { width:0%; } to { width:100%; } }
+  .splash-skip {
+    position: relative;
+    margin-top: 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,.5);
+    border: 1px solid rgba(255,255,255,.16);
+    padding: 6px 14px;
+    border-radius: 100px;
+    transition:.2s;
+  }
+  .splash-skip:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ============ HEADER ============ */
+  .header {
+    background: rgba(10,10,10,.96);
+    backdrop-filter: blur(14px);
+    position: sticky; top:0; z-index: 200;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .header-top {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 16px;
+    gap: 12px;
+    max-width:1280px;
+    margin: 0 auto;
+  }
+  .header-left { display:flex; align-items:center; gap:10px; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px;
+    display:grid; place-items:center;
+    color: var(--text-2);
+    font-size: 17px;
+    transition: .2s var(--ease);
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--gold); }
+
+  .logo { display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
+  .logo-badge {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: #0D0D12;
+    border: 1.5px solid var(--gold);
+    display:grid; place-items:center;
+    overflow:hidden;
+    box-shadow: 0 0 18px rgba(229,184,59,.25);
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 20px;
+  }
+  .logo-badge img { width:100%; height:100%; object-fit:cover; }
+  .logo-text { display:flex; flex-direction:column; line-height:1.1; }
+  .logo-text strong { font-family:'Outfit', sans-serif; font-weight:800; font-size:18px; letter-spacing:-.2px; }
+  .logo-text strong span { color: var(--gold); }
+  .logo-text small { font-size:8.5px; letter-spacing:2px; color:var(--muted); font-weight:700; margin-top:2px; text-transform:uppercase; }
+
+  .header-actions { display:flex; align-items:center; gap:4px; }
+  .cart-badge { position:relative; }
+  .cart-badge .count {
+    position:absolute; top:4px; right:4px;
+    min-width:16px; height:16px; padding:0 4px;
+    border-radius:20px; background:var(--gold); color:#111;
+    font-size:9px; font-weight:800; display:grid; place-items:center;
+  }
+  .cart-badge .count.hidden { display:none; }
+
+  /* SEARCH BAR + LIVE SEARCH DROPDOWN */
+  .search-wrap {
+    padding: 0 16px 12px;
+    max-width:1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 250;
+  }
+  .search-box {
+    display:flex; align-items:center; gap:10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 7px 6px 16px;
+    transition: .25s var(--ease);
+  }
+  .search-box:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .search-box > i { color: var(--muted); font-size: 14px; }
+  .search-box input {
+    flex:1; background:none; border:none; outline:none;
+    color:var(--text); font-size:16px; padding: 6px 0; min-width:0;
+  }
+  .search-box input::placeholder { color: var(--muted-2); }
+  .search-go {
+    width:32px; height:32px; border-radius:50%;
+    display:grid; place-items:center; flex-shrink:0;
+    background: var(--gold-soft);
+    transition:.2s;
+  }
+  .search-box .search-go i { color: var(--gold); font-size:13px; }
+  .search-go:hover { background: var(--gold); }
+  .search-box .search-go:hover i { color:#111; }
+
+  .search-dropdown {
+    position: absolute;
+    left: 16px; right: 16px;
+    top: calc(100% - 4px);
+    background: var(--surface);
+    border: 1px solid var(--gold-dim);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.85);
+    max-height: 340px;
+    overflow-y: auto;
+    display: none;
+    z-index: 300;
+  }
+  .search-dropdown.show { display: block; }
+  .search-dropdown-group-title {
+    font-size: 10px; font-weight: 800; letter-spacing: 1.4px;
+    color: var(--gold); text-transform: uppercase;
+    padding: 8px 10px 4px;
+  }
+  .search-result-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .15s;
+    width: 100%;
+    text-align: left;
+  }
+  .search-result-item:hover, .search-result-item:focus-visible { background: var(--surface-2); }
+  .search-result-item img {
+    width: 42px; height: 42px; border-radius: 10px;
+    object-fit: cover; border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .search-result-item-info { min-width: 0; flex: 1; display:block; }
+  .search-result-item-info strong {
+    display: block; font-size: 13px; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .search-result-item-info > span { display:block; font-size: 11px; color: var(--gold); font-weight: 700; }
+  .search-empty { padding: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+
+  /* ============ PAGE VIEW SYSTEM ============ */
+  .page-view { display: none; animation: pageFade .35s var(--ease); }
+  .page-view.active { display: block; }
+  @keyframes pageFade {
+    from { opacity:0; transform: translateY(8px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .page-banner {
+    background: linear-gradient(135deg, #15120A 0%, #0A0A0A 55%, #1A1509 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-banner::after {
+    content:''; position:absolute; right:-40px; top:-40px;
+    width:180px; height:180px; border-radius:50%;
+    background: radial-gradient(circle, rgba(229,184,59,.18), transparent 70%);
+  }
+  .page-banner-inner { max-width:1280px; margin:0 auto; position:relative; z-index:1; }
+  .page-banner .back-btn {
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12px; font-weight:700; color:var(--gold);
+    margin-bottom:8px; cursor:pointer;
+    padding: 6px 0;
+    transition:.2s;
+  }
+  .page-banner .back-btn:hover { gap:10px; }
+  .page-banner h1 { font-size: clamp(1.45rem, 4vw, 2.1rem); font-weight:800; margin-bottom:4px; }
+  .page-banner p { font-size: 13px; color: var(--muted); max-width: 620px; }
+
+  /* ============ IMAGE HERO SLIDER ============ */
+  .nfx-hero {
+    position: relative;
+    background: #050507;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-soft);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .nfx-stage {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    background: #050507;
+    overflow: hidden;
+    border-radius: 0 0 18px 18px;
+    touch-action: pan-y;
+  }
+  .nfx-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity .7s var(--ease), transform 5s linear;
+    pointer-events: none;
+  }
+  .nfx-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    z-index: 2;
+  }
+  .nfx-slide > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .nfx-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.54) 42%, rgba(0,0,0,.1) 72%, rgba(0,0,0,.35) 100%),
+      linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.22) 58%, transparent 100%);
+    pointer-events: none;
+  }
+  .nfx-top-bar {
+    position: absolute;
+    top: 12px; left: 14px; right: 14px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .nfx-original-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,.8);
+  }
+  .nfx-original-badge .nfk-n {
+    color: var(--gold);
+    font-size: 17px;
+    line-height: 1;
+  }
+  .nfx-live-pill {
+    background: rgba(0,0,0,.65);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(8px);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nfx-live-pill .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+  }
+  .nfx-content {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 5;
+    padding: 14px 16px 34px;
+    max-width: 560px;
+  }
+  .nfx-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .nfx-meta-row .match { color: var(--green); }
+  .nfx-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.3rem, 4.6vw, 2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 5px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.85);
+  }
+  .nfx-desc {
+    font-size: 11.5px;
+    color: #d8d8d8;
+    margin-bottom: 10px;
+    max-width: 420px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.85);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .nfx-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nfx-btn-play {
+    background: #fff;
+    color: #111;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: .2s;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  }
+  .nfx-btn-play:hover { background: var(--gold); }
+  .nfx-btn-info {
+    background: rgba(109,109,110,.68);
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(6px);
+    transition: .2s;
+  }
+  .nfx-btn-info:hover { background: rgba(109,109,110,.95); }
+  .nfx-controls-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 6;
+    padding: 8px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(to top, rgba(0,0,0,.95), transparent);
+  }
+  .nfx-progress-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,.25);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .nfx-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width .1s linear;
+  }
+  .nfx-arrows { display: flex; gap: 6px; }
+  .nfx-arrow {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: rgba(0,0,0,.65);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 11px;
+    transition: .2s;
+  }
+  .nfx-arrow:hover { background: var(--gold); color: #111; border-color: var(--gold); }
+  .nfx-thumbs-wrap {
+    background: #070707;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .nfx-thumbs-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nfx-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .nfx-thumb {
+    position: relative;
+    display: block;
+    padding: 0;
+    aspect-ratio: 16/10;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    background: var(--surface);
+    transition: .2s;
+  }
+  .nfx-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: .78;
+    transition: .25s;
+  }
+  .nfx-thumb:hover img { opacity: 1; }
+  .nfx-thumb.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(229,184,59,.25);
+  }
+  .nfx-thumb.active img { opacity: 1; }
+  .nfx-thumb span {
+    position: absolute;
+    left: 5px; bottom: 4px;
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 6px #000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 92%;
+    text-align: left;
+  }
+
+  /* ============ SECTION HEADINGS ============ */
+  .section { padding: 18px 0 8px; }
+  .section-head {
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom: 14px; padding: 0 16px;
+  }
+  .section-head h2 { font-size: 1.45rem; font-weight:800; letter-spacing:-.4px; }
+  .section-head .eyebrow {
+    font-size: 10px; font-weight:800; letter-spacing:2px; color:var(--gold);
+    text-transform:uppercase; margin-bottom:4px;
+  }
+  .section-link {
+    font-size: 12px; font-weight:700; color: var(--gold);
+    display:inline-flex; align-items:center; gap:5px;
+    transition:.2s; cursor:pointer;
+    padding: 8px 0;
+    min-height: 40px;
+  }
+  .section-link:hover { gap:8px; }
+
+  /* ============ CATEGORY CIRCLES ============ */
+  .categories {
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    gap: 18px 10px; padding: 0 16px 18px;
+  }
+  .cat {
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    cursor:pointer; transition:.2s;
+  }
+  .cat:hover { transform: translateY(-3px); }
+  .cat-img-wrap {
+    display: block;
+    width: 82px; height: 82px; border-radius:50%;
+    padding: 3px;
+    background: var(--surface-3);
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+    transition:.25s;
+    overflow:hidden;
+  }
+  .cat:hover .cat-img-wrap, .cat:focus-visible .cat-img-wrap {
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(229,184,59,.35);
+  }
+  .cat-img-wrap img {
+    width:100%; height:100%; border-radius:50%;
+    object-fit:cover; border: 2px solid var(--bg);
+    background: #050507;
+  }
+  .cat .cat-label { font-size: 11.5px; font-weight:700; color: var(--text-2); line-height:1.25; max-width:92px; }
+
+  /* ============ CURATED / WISHLIST CARDS ============ */
+  .curated-scroll {
+    display:flex; gap:12px; overflow-x:auto; padding: 0 16px 14px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  .curated-scroll::-webkit-scrollbar { display:none; }
+  .curated-card {
+    flex: 0 0 215px; height: 245px;
+    border-radius: 20px;
+    overflow:hidden; position:relative;
+    scroll-snap-align:start;
+    border:1px solid var(--border);
+    background: var(--surface);
+    cursor:pointer;
+    padding: 0;
+    display: block;
+  }
+  .curated-card > img {
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .5s var(--ease);
+  }
+  .curated-card:hover > img { transform: scale(1.06); }
+  .curated-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.18) 55%, transparent 100%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding: 14px;
+    text-align: left;
+  }
+  .cw-title { font-family:'Outfit',sans-serif; font-size: 14px; font-weight:700; margin-bottom:2px; color:#fff; }
+  .cw-price { font-size: 12px; color: var(--gold); font-weight:700; }
+  .curated-plus {
+    position:absolute; right:12px; bottom:12px;
+    width: 34px; height: 34px; border-radius:50%;
+    background: rgba(17,17,17,.85);
+    border: 1px solid rgba(255,255,255,.28);
+    color: #fff;
+    display:grid; place-items:center;
+    font-size:14px;
+    backdrop-filter: blur(6px);
+    transition:.2s;
+  }
+  .curated-card:hover .curated-plus, .curated-card:focus-visible .curated-plus {
+    background: var(--gold); color:#111; border-color:var(--gold);
+  }
+
+  /* ============ FILTER PILLS ============ */
+  .pills {
+    display:flex; gap:8px; overflow-x:auto; padding: 0 16px 14px;
+    scrollbar-width:none;
+    max-width:1280px; margin:0 auto;
+  }
+  .pills::-webkit-scrollbar { display:none; }
+  .pill {
+    flex-shrink:0;
+    padding: 8px 15px;
+    min-height: 36px;
+    border-radius: 100px;
+    background: var(--surface);
+    border:1px solid var(--border);
+    color: var(--muted);
+    font-size:12px; font-weight:600;
+    transition:.2s;
+    cursor:pointer;
+  }
+  .pill:hover { color: var(--text-2); border-color: var(--gold-dim); }
+  .pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color:#111;
+    font-weight:800;
+  }
+
+  /* ============ PRODUCT GRID ============ */
+  .product-grid {
+    display:grid; grid-template-columns: repeat(2, 1fr);
+    gap: 12px; padding: 0 16px;
+    max-width:1280px; margin:0 auto;
+  }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:.25s var(--ease);
+    position:relative;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(229,184,59,.4);
+    box-shadow: 0 16px 36px rgba(0,0,0,.45);
+  }
+  .product-media {
+    aspect-ratio: 1/1;
+    position:relative;
+    overflow:hidden;
+    background: #1A1A1A;
+  }
+  .product-media > img {
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .5s var(--ease);
+  }
+  .product-card:hover .product-media > img { transform: scale(1.07); }
+  .badge-avail {
+    position:absolute; top:10px; left:10px;
+    background: rgba(17,17,17,.82);
+    backdrop-filter: blur(6px);
+    border:1px solid rgba(255,255,255,.12);
+    padding: 4px 9px;
+    border-radius: 100px;
+    font-size: 9px; font-weight:700;
+    display:flex; align-items:center; gap:5px;
+    color:#fff;
+  }
+  .badge-avail .dot { width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .fav-btn {
+    position:absolute; top:8px; right:8px;
+    width:32px; height:32px; border-radius:50%;
+    background: rgba(17,17,17,.75);
+    border:1px solid rgba(255,255,255,.12);
+    color:#fff; font-size:12px;
+    display:grid; place-items:center;
+    backdrop-filter:blur(6px);
+    transition:.2s;
+  }
+  .fav-btn:hover { background: var(--gold); color:#111; }
+  .fav-btn.active { background: var(--gold); color:#111; border-color: var(--gold); }
+  .product-body { padding: 12px; display:flex; flex-direction:column; flex:1; }
+  .product-cat {
+    font-size: 9px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase;
+    color: var(--gold-dim); margin-bottom:4px;
+  }
+  .product-body h3 { font-size: 13.5px; font-weight:700; margin-bottom: 4px; line-height:1.3; }
+  .product-body p { font-size: 11px; color: var(--muted); margin-bottom: 12px; flex:1; line-height:1.45; }
+  .product-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .price { font-family:'Outfit', sans-serif; font-size: 14px; font-weight:800; color:var(--text); }
+  .plus-btn {
+    width: 36px; height: 36px; border-radius:50%;
+    background: var(--gold); color:#111;
+    display:grid; place-items:center;
+    font-size: 14px; font-weight:800;
+    transition:.2s;
+    flex-shrink:0;
+  }
+  .plus-btn:hover { background:#fff; transform: scale(1.08); }
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align:center; padding: 34px 16px;
+    color: var(--muted); font-size: 13px;
+  }
+
+  /* ============ NOTE BOARD ============ */
+  .note-hero {
+    position: relative;
+    margin: 0 16px 16px;
+    padding: 22px 18px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(139,92,246,.38);
+    background:
+      radial-gradient(circle at 10% 15%, rgba(139,92,246,.38), transparent 55%),
+      radial-gradient(circle at 90% 28%, rgba(59,130,246,.34), transparent 55%),
+      radial-gradient(circle at 52% 100%, rgba(249,115,22,.32), transparent 62%),
+      linear-gradient(135deg, #14101f 0%, #0c1220 52%, #1a1208 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  }
+  .note-hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events:none;
+  }
+  .note-hero-inner { position: relative; z-index: 1; }
+  .note-hero .nh-eyebrow {
+    display:inline-flex; align-items:center; gap:7px;
+    font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    color: #C4B5FD;
+    background: rgba(139,92,246,.18);
+    border: 1px solid rgba(139,92,246,.45);
+    padding: 5px 11px; border-radius: 100px;
+    margin-bottom: 10px;
+  }
+  .note-hero h2 {
+    font-size: clamp(1.25rem, 4.4vw, 1.7rem);
+    font-weight: 900; color:#fff; margin-bottom: 6px;
+  }
+  .note-hero p { font-size: 12.5px; color: #cfd4e6; max-width: 560px; line-height:1.6; }
+  .note-hero .nh-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
+  .nh-chip {
+    font-size: 10.5px; font-weight: 800; letter-spacing:.6px;
+    padding: 6px 12px; border-radius: 100px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .nh-chip.purple { background: rgba(139,92,246,.2); color:#C4B5FD; border:1px solid rgba(139,92,246,.5); }
+  .nh-chip.blue   { background: rgba(59,130,246,.2); color:#93C5FD; border:1px solid rgba(59,130,246,.5); }
+  .nh-chip.orange { background: rgba(249,115,22,.2); color:#FDBA74; border:1px solid rgba(249,115,22,.5); }
+  .notes-list { display:flex; flex-direction:column; gap:10px; padding: 0 16px; max-width:1280px; margin:0 auto; }
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display:flex; align-items:flex-start; gap:12px;
+    transition:.2s;
+  }
+  .note-card:hover { background: var(--surface-2); transform: translateX(3px); }
+  .note-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    display:grid; place-items:center;
+    font-size: 14px; flex-shrink:0;
+  }
+  .note-card h4 { font-size: 13px; font-weight:700; margin-bottom:3px; }
+  .note-card p { font-size: 12px; color: var(--muted); line-height:1.5; }
+  .note-meta { font-size: 10px; color: var(--muted-2); margin-top:6px; text-transform:uppercase; letter-spacing:.5px; }
+  .note-card.accent-purple { border-left-color: var(--purple); }
+  .note-card.accent-blue   { border-left-color: var(--blue); }
+  .note-card.accent-orange { border-left-color: var(--orange); }
+  .note-card.accent-purple .note-icon { background: var(--purple-soft); color: #C4B5FD; }
+  .note-card.accent-blue   .note-icon { background: var(--blue-soft);   color: #93C5FD; }
+  .note-card.accent-orange .note-icon { background: var(--orange-soft); color: #FDBA74; }
+
+  /* ============ TIKTOK ============ */
+  .tiktok-card {
+    display: flex; align-items: center; gap: 14px;
+    max-width: 1280px; margin: 0 16px 16px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0B0B0B 0%, #141414 60%, #1A0E14 100%);
+    border: 1px solid rgba(254,44,85,.35);
+    box-shadow: 0 10px 28px rgba(0,0,0,.4);
+    transition: .22s var(--ease);
+  }
+  .tiktok-card:hover { border-color: rgba(37,244,238,.55); transform: translateY(-2px); }
+  .tiktok-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .tt-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: #000; color: #fff;
+    display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    box-shadow: -2px 0 0 #25F4EE, 2px 0 0 #FE2C55;
+  }
+  .tt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tt-text strong { font-family:'Outfit',sans-serif; font-size: 14px; color:#fff; }
+  .tt-text small { font-size: 12px; color: var(--muted); }
+  .tt-go {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; color: #111;
+    padding: 9px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+    transition: .2s;
+  }
+  .tiktok-card:hover .tt-go { background: var(--gold); }
+
+  /* ============ GALLERY PAGE ============ */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 16px 16px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: .22s var(--ease);
+    padding: 0;
+    cursor: pointer;
+    display: block;
+  }
+  .gallery-item:hover { border-color: rgba(229,184,59,.5); transform: translateY(-2px); }
+  .gallery-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .gallery-item > img {
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .5s var(--ease);
+  }
+  .gallery-item:hover > img { transform: scale(1.05); }
+  .gallery-item-cap {
+    position: absolute;
+    left:0; right:0; bottom:0;
+    padding: 26px 10px 8px;
+    background: linear-gradient(to top, rgba(0,0,0,.92), transparent);
+    text-align: left;
+    font-size: 11px; font-weight: 700; color: #fff;
+    text-shadow: 0 2px 6px #000;
+    display: block;
+  }
+  .gallery-item-cap > span {
+    display:block; font-size:9.5px; font-weight:500;
+    color: rgba(255,255,255,.78); margin-top:2px;
+  }
+  @media (min-width: 640px) {
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 24px 24px; }
+  }
+  @media (min-width: 1024px) {
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ============ GALLERY LIGHTBOX (WIDE VIEW) ============ */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(3,3,5,.97);
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s var(--ease);
+  }
+  .lightbox.show { opacity: 1; pointer-events: auto; }
+  .lightbox-bar {
+    flex-shrink: 0;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lightbox-back {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #fff;
+    padding: 9px 16px;
+    min-height: 40px;
+    border-radius: 100px;
+    font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 8px;
+    cursor: pointer;
+    transition: .2s var(--ease);
+    letter-spacing: .3px;
+  }
+  .lightbox-back:hover { background: var(--gold); color: #111; border-color: var(--gold); }
+  .lightbox-back:active { transform: scale(.94); }
+  .lightbox-count {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.4px;
+    color: var(--gold);
+    background: rgba(0,0,0,.5);
+    border: 1px solid rgba(229,184,59,.35);
+    padding: 5px 11px; border-radius: 100px;
+  }
+  .lightbox-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 56px;
+  }
+  .lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.85);
+    animation: lightboxPop .35s var(--ease);
+  }
+  @keyframes lightboxPop {
+    from { opacity: 0; transform: scale(.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(0,0,0,.6);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 14px;
+    transition: .2s;
+    z-index: 2;
+  }
+  .lb-nav:hover { background: var(--gold); color: #111; border-color: var(--gold); }
+  .lb-prev { left: 6px; }
+  .lb-next { right: 6px; }
+  .lightbox-cap {
+    flex-shrink: 0;
+    padding: 12px 16px 6px;
+    text-align: center;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .lightbox-cap span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .lightbox-foot {
+    flex-shrink: 0;
+    padding: 6px 16px 18px;
+    display: flex; justify-content: center;
+  }
+  .lb-tiktok {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #111;
+    padding: 11px 18px; border-radius: 100px;
+    font-size: 12.5px; font-weight: 800;
+    transition: .2s;
+  }
+  .lb-tiktok:hover { background: var(--gold); }
+
+  /* ============ TRUST / ABOUT ============ */
+  .trust-hero {
+    margin: 0 16px 16px;
+    padding: 22px 18px;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(229,184,59,.20), transparent 55%),
+      linear-gradient(135deg, #14120A 0%, #0B0B0B 60%, #17130A 100%);
+    border: 1px solid rgba(229,184,59,.30);
+    position: relative;
+    overflow: hidden;
+  }
+  .trust-hero h2 { font-size: clamp(1.2rem, 4vw, 1.55rem); margin-bottom: 8px; position: relative; z-index:1; }
+  .trust-hero p { font-size: 12.5px; color: var(--muted); line-height:1.7; max-width: 640px; position: relative; z-index:1; }
+  .trust-grid {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px; padding: 0 16px;
+    max-width:1280px; margin: 0 auto 18px;
+  }
+  .trust-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    transition:.22s var(--ease);
+  }
+  .trust-card:hover { border-color: rgba(229,184,59,.45); transform: translateY(-3px); }
+  .trust-card .t-icon {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: var(--gold-soft); color: var(--gold);
+    display:grid; place-items:center; font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .trust-card h4 { font-size: 13.5px; margin-bottom: 5px; }
+  .trust-card p { font-size: 11.5px; color: var(--muted); line-height:1.55; }
+  .trust-steps {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; padding: 0 16px;
+    max-width:1280px; margin: 0 auto 18px;
+  }
+  .trust-step {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .trust-step .num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold); color:#111;
+    font-family:'Outfit',sans-serif; font-weight: 900; font-size: 13px;
+    display:grid; place-items:center; margin-bottom: 10px;
+  }
+  .trust-step h4 { font-size: 13px; margin-bottom: 4px; }
+  .trust-step p { font-size: 11.5px; color: var(--muted); line-height:1.55; }
+
+  /* ============ CONTACT CARDS ============ */
+  .contact-grid {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; padding: 0 16px;
+    max-width:1280px; margin:0 auto;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    display:flex; align-items:center; gap:14px;
+    transition:.2s;
+  }
+  .contact-card:hover { border-color: var(--gold-dim); transform: translateY(-3px); }
+  .contact-card .c-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    display:grid; place-items:center;
+    font-size: 20px; flex-shrink:0;
+  }
+  .contact-card h4 { font-size: 14px; margin-bottom:2px; }
+  .contact-card a, .contact-card p { font-size: 13px; color: var(--gold); font-weight:700; }
+  .contact-card small { display:block; font-size: 11px; color: var(--muted); font-weight:500; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background: #050505;
+    border-top: 1px solid var(--border-soft);
+    padding: 32px 16px 28px;
+    margin-top: 28px;
+  }
+  .footer-grid { display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; max-width:1280px; margin:0 auto; }
+  .footer-brand p { font-size:12px; color:var(--muted); margin:10px 0 14px; max-width:280px; line-height:1.6; }
+  .footer-socials { display:flex; gap:8px; }
+  .footer-socials a {
+    width:36px; height:36px; border-radius:10px;
+    background: var(--surface);
+    border:1px solid var(--border);
+    display:grid; place-items:center;
+    color:var(--text-2); font-size:13px;
+    transition:.2s;
+  }
+  .footer-socials a:hover { background:var(--gold); color:#111; border-color:var(--gold); }
+  .footer h5 { font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+  .footer ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .footer ul a { font-size:12px; color:var(--muted); transition:.2s; cursor:pointer; }
+  .footer ul a:hover { color:#fff; }
+  .footer-bottom {
+    max-width:1280px; margin:24px auto 0; padding-top:16px;
+    border-top:1px solid var(--border-soft);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-size:11px; color:var(--muted-2);
+  }
+
+  /* ============ MOBILE BOTTOM NAV ============ */
+  .bottom-nav {
+    position:fixed; bottom:0; left:0; right:0;
+    height: 64px;
+    background: rgba(13,13,13,.94);
+    backdrop-filter: blur(14px);
+    border-top:1px solid var(--border);
+    display:grid; grid-template-columns: repeat(5, 1fr);
+    z-index: 300;
+    max-width: 600px; margin:0 auto;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 30px rgba(0,0,0,.55);
+  }
+  .bnav-item {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; font-size:10px; font-weight:700; color:var(--muted);
+    transition:.2s; cursor:pointer;
+    min-height: 44px;
+  }
+  .bnav-item i { font-size:17px; }
+  .bnav-item.active { color: var(--gold); }
+  .bnav-plus {
+    width:42px; height:42px; border-radius:50%;
+    background: var(--gold); color:#111;
+    display:grid; place-items:center;
+    font-size:17px; margin-top:-14px;
+    box-shadow: 0 8px 22px rgba(229,184,59,.35);
+  }
+  .bnav-plus i { font-size:16px; }
+
+  /* ============ MODALS & ADMIN ============ */
+  .modal {
+    position:fixed; inset:0;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:.3s var(--ease);
+    padding: 0;
+  }
+  .modal.show { opacity:1; pointer-events:auto; }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px 24px 0 0;
+    width:100%; max-width: 560px;
+    padding: 24px 20px 28px;
+    transform: translateY(30px);
+    transition:.3s var(--ease);
+    max-height: 90vh; overflow-y:auto;
+    position: relative;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+  .modal.show .modal-box { transform: translateY(0); }
+  .modal-handle { width:38px; height:4px; border-radius:10px; background:var(--border); margin:0 auto 16px; }
+  .modal-title { font-size:1.25rem; font-weight:800; margin-bottom:4px; padding-right:40px; }
+  .modal-sub { font-size:12px; color:var(--muted); margin-bottom:18px; }
+  .modal-close {
+    position:absolute; top:14px; right:14px;
+    width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    color: var(--text-2); font-size:14px;
+    transition:.2s;
+  }
+  .modal-close:hover { color: var(--gold); border-color: var(--gold); }
+  #confirmModal { z-index: 600; }
+  #installModal { z-index: 700; }
+
+  .install-head { text-align:center; margin-bottom: 16px; }
+  .install-logo {
+    width: 84px; height: 84px; border-radius: 22px;
+    margin: 0 auto 12px;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    background: #0D0D12;
+    box-shadow: 0 0 26px rgba(229,184,59,.30);
+  }
+  .install-head .modal-title { padding-right: 0; text-align:center; }
+  .install-steps {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .install-steps h4 { font-size: 12px; color: var(--gold); margin-bottom: 8px; letter-spacing:.5px; text-transform:uppercase; }
+  .install-steps ol { padding-left: 18px; }
+  .install-steps li { font-size: 12px; color: var(--muted); line-height: 1.8; }
+  .install-features { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:14px; }
+  .install-feature {
+    font-size: 10.5px; font-weight: 700; color: var(--text-2);
+    background: var(--bg-2); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 100px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .install-feature i { color: var(--gold); font-size: 11px; }
+
+  .field { margin-bottom: 12px; }
+  .field label { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin-bottom:5px; }
+  .field input, .field select, .field textarea {
+    width:100%; padding: 12px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text); font-size:16px;
+    outline:none; transition:.2s;
+  }
+  .field input[type="file"] { padding: 9px 12px; font-size: 12px; color: var(--muted); }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .field input.invalid, .field select.invalid, .field textarea.invalid {
+    border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,.18);
+  }
+  .field textarea { resize: vertical; min-height: 76px; }
+  .field-row { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .btn-block { width:100%; padding:14px; border-radius:14px; font-weight:800; font-size:14px; }
+  .btn-gold {
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    background: var(--gold); color: #111;
+    padding: 12px 20px; min-height: 44px; border-radius: 100px;
+    font-weight: 800; font-size: 13px;
+    transition: .25s var(--ease);
+    box-shadow: 0 8px 24px rgba(229,184,59,.22);
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .btn-gold:hover { background: var(--gold-2); transform: translateY(-2px); }
+  .btn-wa { background:#22C55E; color:#fff; box-shadow: 0 8px 24px rgba(34,197,94,.22); }
+  .btn-wa:hover { background:#1FB354; }
+  .btn-danger { background: var(--red); color:#fff; box-shadow: 0 8px 24px rgba(239,68,68,.25); }
+  .btn-danger:hover { background:#F25C5C; }
+  .btn-ghost {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px; min-height: 40px; border-radius: 12px;
+    font-size: 12px; font-weight: 600;
+    transition:.2s;
+    cursor:pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-small { padding:10px 16px; font-size:12px; }
+
+  /* loading state for every action button */
+  .is-loading { opacity: .75; pointer-events: none; }
+  button:disabled { opacity: .6; cursor: not-allowed; }
+
+  .admin-modal .modal-box { max-width: 760px; border-radius: 24px; margin: auto 12px; max-height: 92vh; }
+  @media (min-width: 640px) {
+    .modal { align-items:center; padding: 20px; }
+    .modal-box { border-radius: 24px; }
+  }
+  .admin-head { display:flex; align-items:center; justify-content:space-between; margin-bottom: 16px; }
+  .admin-head h3 { font-size: 1.2rem; display:flex; align-items:center; gap:8px; }
+  .admin-head h3 i { color:var(--gold); }
+  .admin-tabs {
+    display:flex; gap:6px; overflow-x:auto; padding-bottom: 12px;
+    border-bottom:1px solid var(--border); margin-bottom:16px;
+    scrollbar-width:none;
+  }
+  .admin-tabs::-webkit-scrollbar { display:none; }
+  .admin-tab {
+    flex-shrink:0; padding: 8px 14px; min-height: 38px;
+    border-radius: 100px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600;
+    color: var(--muted); cursor:pointer;
+    transition:.2s;
+  }
+  .admin-tab.active { background: var(--gold); color:#111; border-color:var(--gold); font-weight:800; }
+  .admin-pane { display:none; }
+  .admin-pane.active { display:block; }
+  .admin-form-card {
+    background: var(--bg-2);
+    border:1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .admin-form-card h4 { font-size:13px; margin-bottom:12px; display:flex; align-items:center; gap:7px; color:var(--gold); }
+  .admin-list { display:flex; flex-direction:column; gap:8px; }
+  .admin-item {
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background: var(--bg-2);
+    border:1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .admin-item-info { min-width:0; }
+  .admin-item-info strong { display:block; font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .admin-item-info span { font-size:11px; color:var(--muted); }
+  .admin-item-thumb {
+    width: 44px; height: 44px; border-radius: 10px;
+    object-fit: cover; border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .admin-item-actions { display:flex; gap:6px; flex-shrink:0; }
+  .icon-mini {
+    width:34px; height:34px; border-radius:8px;
+    display:grid; place-items:center;
+    font-size:12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    transition:.2s;
+    border:1px solid var(--border);
+  }
+  .icon-mini:hover { color: var(--gold); border-color: var(--gold); }
+  .icon-mini.star.active { color:#111; background:var(--gold); border-color:var(--gold); }
+  .icon-mini.del:hover { background:var(--red); color:#fff; border-color:var(--red); }
+  .admin-preview { margin-top: 10px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .admin-preview img { width: 100%; height: 130px; object-fit: cover; }
+  .admin-footer {
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;
+    padding-top:14px; border-top:1px solid var(--border);
+  }
+  .admin-empty { font-size: 12px; color: var(--muted); padding: 14px; text-align: center; }
+  .sb-status { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 6px 0 12px; }
+  .sb-status.ok { color: var(--green); }
+  .sb-status.err { color: var(--red); }
+
+  /* ============ TOAST ============ */
+  .toast-wrap {
+    position:fixed; top:16px; left:16px; right:16px;
+    z-index: 9000;
+    display:flex; flex-direction:column; gap:8px;
+    max-width: 380px; margin:0 auto;
+    pointer-events:none;
+  }
+  .toast {
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-left:4px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display:flex; align-items:center; gap:10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    font-size:12px;
+    animation: toastIn .35s var(--ease);
+    pointer-events:auto;
+  }
+  .toast.success { border-left-color: var(--green); }
+  .toast.error { border-left-color: var(--red); }
+  .toast > i { font-size:16px; color:var(--gold); }
+  .toast.success > i { color:var(--green); }
+  .toast.error > i { color:var(--red); }
+  @keyframes toastIn { from { transform: translateY(-20px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  /* ============ SIDE DRAWER ============ */
+  .drawer-overlay {
+    position:fixed; inset:0; background: rgba(0,0,0,.72);
+    z-index: 400; opacity:0; pointer-events:none; transition:.3s;
+  }
+  .drawer-overlay.show { opacity:1; pointer-events:auto; }
+  .drawer {
+    position:fixed; top:0; left:0; bottom:0;
+    width: 295px; max-width: 84vw;
+    background: var(--bg-2);
+    border-right:1px solid var(--border);
+    z-index: 401;
+    transform: translateX(-105%);
+    transition:.35s var(--ease);
+    padding: 20px 16px;
+    display:flex; flex-direction:column;
+    visibility: hidden;
+    overflow-y: auto;
+  }
+  .drawer.open { transform: translateX(0); visibility: visible; }
+  .drawer-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .drawer-links { display:flex; flex-direction:column; gap:4px; }
+  .drawer-links a {
+    padding: 12px 14px; border-radius: 12px;
+    font-size:14px; font-weight:600; color:var(--text-2);
+    display:flex; align-items:center; gap:12px;
+    transition:.2s; cursor:pointer;
+  }
+  .drawer-links a:hover, .drawer-links a.active { background: var(--surface); color:var(--gold); }
+  .drawer-links i { width:20px; color:var(--gold); }
+  .drawer-footer {
+    margin-top:auto; padding-top:16px; border-top:1px solid var(--border);
+    font-size: 11px; color: var(--muted); line-height:1.7;
+  }
+  .drawer-footer a { color: var(--gold); font-weight: 700; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 520px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid .footer-brand { grid-column: 1 / -1; }
+    .nfx-stage { height: 265px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 720px) {
+    body { padding-bottom: 0; }
+    .bottom-nav { display:none; }
+    .categories { grid-template-columns: repeat(8, 1fr); max-width: 1040px; margin:0 auto; }
+    .product-grid { grid-template-columns: repeat(4, 1fr); }
+    .curated-card { flex: 0 0 270px; height: 290px; }
+    .section { padding: 28px 0 10px; }
+    .section-head { max-width:1280px; margin-left:auto; margin-right:auto; padding: 0 24px; }
+    .curated-scroll { max-width:1280px; margin:0 auto; padding: 0 24px 16px; }
+    .footer { padding: 48px 24px 28px; }
+    .nfx-stage { height: 340px; }
+    .nfx-content { padding: 24px 36px 40px; }
+    .nfx-thumbs { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .notes-list, .contact-grid, .trust-grid, .trust-steps { padding-left: 24px; padding-right: 24px; }
+    .note-hero, .trust-hero, .tiktok-card { margin-left: 24px; margin-right: 24px; }
+  }
+
+  /* ============ BUTTON RESPONSIVENESS ============ */
+  button, a, .pill, .cat, .curated-card, .search-result-item, .gallery-item {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(229,184,59,.18);
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .btn-gold:active, .btn-ghost:active, .plus-btn:active, .nfx-btn-play:active, .nfx-btn-info:active,
+  .nfx-arrow:active, .icon-btn:active, .fav-btn:active, .icon-mini:active, .pill:active,
+  .bnav-item:active, .search-go:active, .modal-close:active, .admin-tab:active, .splash-skip:active,
+  .lb-nav:active, .lightbox-back:active, .tt-go:active, .lb-tiktok:active {
+    transform: scale(.94);
+  }
+  .cat:active, .curated-card:active, .nfx-thumb:active, .search-result-item:active, .gallery-item:active { transform: scale(.97); }
+
+  @media (pointer: coarse) {
+    .icon-btn { width:44px; height:44px; }
+    .plus-btn { width:44px; height:44px; }
+    .fav-btn { width:40px; height:40px; top:6px; right:6px; }
+    .nfx-arrow { width:38px; height:38px; font-size:12px; }
+    .curated-plus { width:40px; height:40px; }
+    .icon-mini { width:40px; height:40px; }
+    .nfx-btn-play, .nfx-btn-info { padding:11px 17px; min-height:44px; }
+    .pill { padding:10px 16px; }
+    .btn-ghost { padding:12px 16px; }
+    .admin-tab { padding:10px 16px; }
+    .splash-skip { padding:10px 20px; font-size:12px; }
+    .lightbox-back { padding:12px 18px; }
+    .lb-nav { width:48px; height:48px; }
+  }
+
+  @media (hover: none) {
+    .product-card:hover { transform:none; border-color: var(--border); box-shadow:none; }
+    .product-card:hover .product-media > img { transform:none; }
+    .curated-card:hover > img { transform:none; }
+    .cat:hover { transform:none; }
+    .contact-card:hover { transform:none; border-color: var(--border); }
+    .note-card:hover { transform:none; background: var(--surface); }
+    .trust-card:hover { transform:none; border-color: var(--border); }
+    .gallery-item:hover { transform:none; border-color: var(--border); }
+    .gallery-item:hover > img { transform:none; }
+    .plus-btn:hover { background: var(--gold); transform:none; }
+    .btn-gold:hover { background: var(--gold); transform:none; }
+    .btn-wa:hover { background:#22C55E; }
+    .btn-danger:hover { background: var(--red); }
+    .nfx-btn-play:hover { background:#fff; }
+    .nfx-btn-info:hover { background: rgba(109,109,110,.68); }
+    .nfx-arrow:hover { background: rgba(0,0,0,.65); color:#fff; border-color: rgba(255,255,255,.2); }
+    .fav-btn:hover { background: rgba(17,17,17,.75); color:#fff; }
+    .fav-btn.active:hover { background: var(--gold); color:#111; }
+    .icon-btn:hover { background:none; color: var(--text-2); }
+    .icon-mini:hover { color: var(--muted); border-color: var(--border); }
+    .search-go:hover { background: var(--gold-soft); }
+    .search-box .search-go:hover i { color: var(--gold); }
+    .btn-ghost:hover { border-color: var(--border); color:#fff; }
+    .nfx-thumb:hover img { opacity:.78; }
+    .nfx-thumb.active:hover img { opacity:1; }
+    .search-result-item:hover { background:none; }
+    .lightbox-back:hover { background: rgba(255,255,255,.10); color:#fff; border-color: rgba(255,255,255,.22); }
+    .tiktok-card:hover { transform:none; border-color: rgba(254,44,85,.35); }
+    .tt-go:hover { background:#fff; }
+    .lb-tiktok:hover { background:#fff; }
+    .lb-nav:hover { background: rgba(0,0,0,.6); color:#fff; border-color: rgba(255,255,255,.22); }
+  }
+
+  /* ============ WHITE BACKGROUND MODE (drawer button) ============ */
+  body.light-mode {
+    --bg: #FFFFFF;
+    --bg-2: #F7F7F7;
+    --surface: #FFFFFF;
+    --surface-2: #F2F2F2;
+    --surface-3: #E9E9E9;
+    --border: #E2E2E2;
+    --border-soft: #EEEEEE;
+    --gold: #B98A12;
+    --gold-2: #C9981C;
+    --gold-soft: rgba(185,138,18,.14);
+    --text: #111111;
+    --text-2: #222222;
+    --muted: #555555;
+    --muted-2: #777777;
+  }
+  body.light-mode .header { background: rgba(255,255,255,.97); border-bottom-color: var(--border); }
+  body.light-mode .bottom-nav { background: rgba(255,255,255,.97); border-top-color: var(--border); box-shadow: 0 -10px 30px rgba(0,0,0,.08); }
+  body.light-mode .footer { background: #F5F5F5; border-top-color: var(--border); }
+  body.light-mode .footer-socials a { color: #111; background: #FFFFFF; }
+  body.light-mode .footer-bottom { border-top-color: var(--border); }
+  body.light-mode .product-media { background: #EFEFEF; }
+  body.light-mode .badge-avail { background: rgba(255,255,255,.92); color: #111; border-color: rgba(0,0,0,.08); }
+  body.light-mode .fav-btn { background: rgba(255,255,255,.92); color: #111; border-color: rgba(0,0,0,.08); }
+  body.light-mode .fav-btn.active { background: var(--gold); color: #111; }
+  body.light-mode .icon-mini { color: #444; background: #FFFFFF; }
+  body.light-mode .search-dropdown { box-shadow: 0 24px 50px rgba(0,0,0,.18); }
+  body.light-mode .toast { color: #111; }
+  body.light-mode .product-card:hover { box-shadow: 0 16px 36px rgba(0,0,0,.10); }
+  body.light-mode .splash-skip { color: #fff; }
+
+  /* Wallpaper: decorative dark banners and the home slider keep their dark design */
+  body.light-mode .nfx-hero,
+  body.light-mode .page-banner,
+  body.light-mode .trust-hero,
+  body.light-mode .note-hero,
+  body.light-mode .tiktok-card {
+    --text: #FFFFFF;
+    --text-2: #E6E6E6;
+    --muted: #9A9A9A;
+    --muted-2: #6F6F6F;
+    --gold: #E5B83B;
+    --surface: #161616;
+    --surface-2: #1D1D1D;
+    --border: #2A2A2A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WELCOME SPLASH -->
+<div class="splash" id="welcomeSplash">
+  <img id="splashLogoImg" class="splash-art" src="https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/e7fe68eb-34d3-4a2a-865e-d71ae7b7b58c.png" alt="NFK Birds Uganda Welcome Emblem">
+  <div class="splash-brand">NFK BIRDS <span>UGANDA</span></div>
+  <div class="splash-tag">Trusted Breeds, Happy Farm</div>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <button type="button" class="splash-skip" id="splashSkipBtn">Enter Website</button>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <div class="header-left">
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      <button type="button" class="logo" id="logoTrigger" title="NFK Birds Uganda — Home" style="background:none;padding:0;">
+        <span class="logo-badge"><img id="headerLogoImg" src="https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/8d0e13a8-4998-434a-8f2d-4a8f812c69da.png" alt="NFK Logo"></span>
+        <span class="logo-text">
+          <strong>NFK BIRDS <span>UG</span></strong>
+          <small>UGANDA · BIRDS &amp; TECH</small>
+        </span>
+      </button>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="topNoteBtn" aria-label="Note board" title="Note Board"><i class="fas fa-bullhorn"></i></button>
+      <button type="button" class="icon-btn cart-badge" id="topRequestBtn" aria-label="Orders and requests" title="Orders &amp; Requests">
+        <i class="fas fa-bag-shopping"></i>
+        <span class="count hidden" id="requestCountBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="search" id="searchInput" placeholder="Search ducks, geese, guineafowls, other birds..." autocomplete="off" enterkeyhint="search" aria-label="Search birds and products">
+      <button type="button" class="search-go" id="searchGoBtn" aria-label="Search"><i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
+  </div>
+</header>
+
+<main id="appMain">
+
+  <!-- PAGE 1: HOME -->
+  <div class="page-view active" id="page-home">
+    <section class="nfx-hero" aria-label="Featured picks">
+      <div class="nfx-stage" id="nfxStage"></div>
+      <div class="nfx-thumbs-wrap">
+        <div class="nfx-thumbs-label">
+          <span>Featured Picks · NFK Birds UG</span>
+          <span style="color:var(--gold);">HD</span>
+        </div>
+        <div class="nfx-thumbs" id="nfxThumbs"></div>
+      </div>
+    </section>
+
+    <section class="section" id="categoriesSection">
+      <div class="section-head"><h2>Shop by category</h2></div>
+      <div class="categories" id="categoryGrid"></div>
+    </section>
+
+    <section class="section" id="curatedSection">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Curated for you</div>
+          <h2>The wishlist edit</h2>
+        </div>
+        <button type="button" class="section-link" id="curatedRequestLink">Request an item <i class="fas fa-paper-plane"></i></button>
+      </div>
+      <div class="curated-scroll" id="curatedScroll"></div>
+    </section>
+  </div>
+
+  <!-- PAGE 2: SHOP -->
+  <div class="page-view" id="page-shop">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1 id="shopPageTitle">Birds &amp; Poultry — All Birds</h1>
+        <p>Showing all birds sold on NFK Birds Uganda. Filter by Ducks, Geese, Guineafowls, Other birds and more.</p>
+      </div>
+    </div>
+    <div class="pills" id="shopPills" data-group="shop" style="padding-top:16px;"></div>
+    <div class="product-grid" id="shopGrid"></div>
+  </div>
+
+  <!-- PAGE 3: TECH -->
+  <div class="page-view" id="page-tech">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1 id="techPageTitle">Tech Services — Apps &amp; Websites</h1>
+        <p>Modern websites, mobile apps, and business management systems built in Uganda.</p>
+      </div>
+    </div>
+    <div class="pills" id="techPills" data-group="tech" style="padding-top:16px;"></div>
+    <div class="product-grid" id="techGrid"></div>
+  </div>
+
+  <!-- PAGE 4: OTHER -->
+  <div class="page-view" id="page-other">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1 id="otherPageTitle">Other Products We Deal In</h1>
+        <p>Incubators, farm equipment, vet supplies and accessories from NFK Birds Uganda.</p>
+      </div>
+    </div>
+    <div class="pills" id="otherPills" data-group="other" style="padding-top:16px;"></div>
+    <div class="product-grid" id="otherGrid"></div>
+  </div>
+
+  <!-- PAGE 5: WISHLIST -->
+  <div class="page-view" id="page-wishlist">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1>The Wishlist Edit</h1>
+        <p>Featured birds, tech services and farm products selected by NFK Birds Uganda.</p>
+      </div>
+    </div>
+    <div style="padding-top:16px;">
+      <div class="curated-scroll" id="wishlistPageScroll" style="flex-wrap:wrap; overflow:visible; justify-content:center;"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 6: NOTE BOARD -->
+  <div class="page-view" id="page-noteboard">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1>Note Board</h1>
+        <p>Official announcements, farm updates, and links from the NFK administration.</p>
+      </div>
+    </div>
+    <div class="section" style="padding-top:18px;">
+      <div class="note-hero">
+        <div class="note-hero-inner">
+          <div class="nh-eyebrow"><i class="fas fa-bullhorn"></i> Live announcements</div>
+          <h2>News, arrivals &amp; farm updates</h2>
+          <p>Every new arrival, price change and special offer from NFK Birds Uganda is posted here first. Check back often so you never miss a fresh batch.</p>
+          <div class="nh-chips">
+            <span class="nh-chip purple"><i class="fas fa-star"></i> New arrivals</span>
+            <span class="nh-chip blue"><i class="fas fa-tags"></i> Price updates</span>
+            <span class="nh-chip orange"><i class="fas fa-truck-fast"></i> Delivery days</span>
+          </div>
+        </div>
+      </div>
+      <div class="notes-list" id="noteList"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 7: GALLERY -->
+  <div class="page-view" id="page-gallery">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1>Farm Gallery</h1>
+        <p>Real photos from our farm — healthy birds, happy customers, and our facilities. Tap any photo to view it full size.</p>
+      </div>
+    </div>
+    <div class="section" style="padding-top:18px;">
+      <a class="tiktok-card" href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener" aria-label="Open our TikTok page @nfkbirdug">
+        <span class="tt-icon"><i class="fab fa-tiktok" aria-hidden="true"></i></span>
+        <span class="tt-text">
+          <strong>Watch our farm on TikTok</strong>
+          <small>tiktok.com/@nfkbirdug</small>
+        </span>
+        <span class="tt-go">Open TikTok <i class="fas fa-arrow-up-right-from-square"></i></span>
+      </a>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 8: REQUEST -->
+  <div class="page-view" id="page-request">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1>Make an Order / Request</h1>
+        <p>Fill in your details below or reach us directly on WhatsApp 0768003510 or Call 0755608988.</p>
+      </div>
+    </div>
+    <div class="section" style="padding-top:18px;">
+      <div class="contact-grid" style="margin-bottom:18px;">
+        <a class="contact-card" href="https://wa.me/256768003510?text=Hello%20NFK%20Birds%20Uganda%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+          <div class="c-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>WhatsApp Orders</h4>
+            <span style="font-size:13px;color:var(--gold);font-weight:700;">0768003510</span>
+            <small>Tap to chat on WhatsApp</small>
+          </div>
+        </a>
+        <a class="contact-card" href="tel:0755608988">
+          <div class="c-icon"><i class="fas fa-phone-volume"></i></div>
+          <div>
+            <h4>Direct Call</h4>
+            <span style="font-size:13px;color:var(--gold);font-weight:700;">0755608988</span>
+            <small>Speak with our farm team</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="container" style="max-width:720px;">
+        <form class="admin-form-card" id="pageRequestForm" novalidate>
+          <h4><i class="fas fa-paper-plane"></i> Order Request Form</h4>
+          <div class="field">
+            <label for="pageReqName">Your Name</label>
+            <input type="text" id="pageReqName" placeholder="e.g. John Mukasa" autocomplete="name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pageReqPhone">Phone / WhatsApp</label>
+              <input type="tel" id="pageReqPhone" placeholder="e.g. 0768003510" autocomplete="tel" inputmode="tel">
+            </div>
+            <div class="field">
+              <label for="pageReqInterest">Interested in</label>
+              <select id="pageReqInterest">
+                <option value="Ducks">Ducks</option>
+                <option value="Geese">Geese</option>
+                <option value="Guineafowls">Guineafowls</option>
+                <option value="Other Birds">Other Birds</option>
+                <option value="Poultry / Other Bird">Birds &amp; Poultry</option>
+                <option value="Incubators & Equipment">Incubators &amp; Equipment</option>
+                <option value="Vet Supplies">Vet Supplies</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Website">Website</option>
+                <option value="App / System">App / System</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pageReqMessage">Selected item / Message</label>
+            <textarea id="pageReqMessage" placeholder="Tell us which bird or product you want..."></textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-gold" id="submitPageReqBtn" style="flex:1;"><i class="fas fa-check"></i> Submit Request</button>
+            <a href="https://wa.me/256768003510?text=Hello%20NFK%20Birds%20Uganda%2C%20I%20would%20like%20to%20order." id="pageWaBtn" target="_blank" rel="noopener" class="btn-gold btn-wa" style="flex:1;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 9: ABOUT / CONTACT -->
+  <div class="page-view" id="page-about">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <button type="button" class="back-btn" data-nav="home"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <h1>About &amp; Contact NFK Birds Uganda</h1>
+        <p>Trusted breeds, happy farm. Quality birds, farm products and digital solutions across Uganda.</p>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:18px;">
+      <div class="trust-hero">
+        <h2>Why thousands of farmers choose NFK Birds Uganda</h2>
+        <p>We are not a middleman. Every bird we sell is raised, checked and cared for on our own farm in Kampala before it reaches you. That means honest prices, healthy stock and a team that answers the phone after you buy.</p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-user-doctor"></i></div><h4>Vet-checked birds</h4><p>Every bird is inspected by a qualified veterinarian before it leaves our farm. No sick stock, ever.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-shield-heart"></i></div><h4>7-day health guarantee</h4><p>If a bird falls sick within 7 days of delivery, we replace it free of charge. That is our promise.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-truck-fast"></i></div><h4>Safe nationwide delivery</h4><p>Free delivery around Kampala and affordable, well-aerated transport to every district in Uganda.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-hand-holding-dollar"></i></div><h4>Honest, fixed prices</h4><p>The price you see is the price you pay. No hidden charges, no surprises on delivery day.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-camera"></i></div><h4>Real photos, real birds</h4><p>What you see on this website is what you get. We show our actual stock, not stock photos.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-headset"></i></div><h4>Free farming advice</h4><p>Call or WhatsApp us any time for feeding, housing and health guidance — even after you buy.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-award"></i></div><h4>Years of experience</h4><p>We have supplied hundreds of farmers, schools, hotels and families across Uganda with healthy stock.</p></div>
+        <div class="trust-card"><div class="t-icon"><i class="fas fa-lock"></i></div><h4>Safe, simple payment</h4><p>Pay on delivery in Kampala, or by mobile money. You only pay when you are satisfied.</p></div>
+      </div>
+
+      <div class="section-head" style="padding-top:6px;">
+        <div><div class="eyebrow">How it works</div><h2>Ordering takes 3 easy steps</h2></div>
+      </div>
+      <div class="trust-steps">
+        <div class="trust-step"><div class="num">1</div><h4>Pick what you want</h4><p>Browse ducks, geese, guineafowls, other birds, incubators or tech services and tap the gold + button.</p></div>
+        <div class="trust-step"><div class="num">2</div><h4>Tell us your details</h4><p>Fill in the short request form or send us a WhatsApp message on 0768003510 with your item.</p></div>
+        <div class="trust-step"><div class="num">3</div><h4>We deliver to you</h4><p>We confirm your order, prepare your birds safely, and deliver to your gate anywhere in Uganda.</p></div>
+      </div>
+
+      <div class="section-head" style="padding-top:6px;">
+        <div><div class="eyebrow">Get in touch</div><h2>Talk to a real person</h2></div>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://wa.me/256768003510" target="_blank" rel="noopener">
+          <div class="c-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><h4>WhatsApp</h4><span style="font-size:13px;color:var(--gold);font-weight:700;">0768003510</span><small>Tap to open WhatsApp chat</small></div>
+        </a>
+        <a class="contact-card" href="tel:0755608988">
+          <div class="c-icon"><i class="fas fa-phone"></i></div>
+          <div><h4>Call Us</h4><span style="font-size:13px;color:var(--gold);font-weight:700;">0755608988</span><small>Mon–Sun · 7am – 9pm</small></div>
+        </a>
+        <a class="contact-card" href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener">
+          <div class="c-icon"><i class="fab fa-tiktok"></i></div>
+          <div><h4>TikTok</h4><span style="font-size:13px;color:var(--gold);font-weight:700;">@nfkbirdug</span><small>Watch farm videos and updates</small></div>
+        </a>
+        <a class="contact-card" href="https://www.youtube.com/@NFK-h4q" target="_blank" rel="noopener">
+          <div class="c-icon"><i class="fab fa-youtube"></i></div>
+          <div><h4>YouTube Channel</h4><span style="font-size:13px;color:var(--gold);font-weight:700;">@NFK-h4q</span><small>Watch farm tours &amp; tutorials</small></div>
+        </a>
+        <div class="contact-card">
+          <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><h4>Location</h4><p>Kampala, Uganda</p><small>Nationwide delivery available</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <button type="button" class="logo" id="footerLogoTrigger" title="Back to home" style="background:none;padding:0;">
+        <span class="logo-badge"><img id="footerLogoImg" src="https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/8d0e13a8-4998-434a-8f2d-4a8f812c69da.png" alt="NFK Logo"></span>
+        <span class="logo-text">
+          <strong>NFK BIRDS <span>UG</span></strong>
+          <small>Trusted Breeds, Happy Farm</small>
+        </span>
+      </button>
+      <p>Uganda's trusted source for Ducks, Geese, Guineafowls, Other birds, Poultry, farm supplies and websites &amp; apps.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/256768003510?text=Hello%20NFK%20Birds%20Uganda" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:0755608988" aria-label="Call"><i class="fas fa-phone"></i></a>
+        <a href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener" aria-label="TikTok @nfkbirdug"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.youtube.com/@NFK-h4q" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" data-fb-social="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div>
+      <h5>Marketplace Pages</h5>
+      <ul>
+        <li><a href="#/shop" data-nav="shop">Birds &amp; Poultry</a></li>
+        <li><a href="#/tech" data-nav="tech">Websites &amp; Apps</a></li>
+        <li><a href="#/other" data-nav="other">Other Products</a></li>
+        <li><a href="#/wishlist" data-nav="wishlist">Wishlist Edit</a></li>
+        <li><a href="#/noteboard" data-nav="noteboard">Note Board</a></li>
+        <li><a href="#/gallery" data-nav="gallery">Gallery</a></li>
+        <li><a href="#/request" data-nav="request">Make a Request</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:0755608988"><i class="fas fa-phone"></i> Call: 0755608988</a></li>
+        <li><a href="https://wa.me/256768003510" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp: 0768003510</a></li>
+        <li><a href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> TikTok: @nfkbirdug</a></li>
+        <li><a href="https://www.youtube.com/@NFK-h4q" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube: @NFK-h4q</a></li>
+        <li><a href="#/about" data-nav="about"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NFK Birds Uganda. Trusted breeds, happy farm.</span>
+    <span>Call 0755608988 · WhatsApp 0768003510</span>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="Quick navigation">
+  <button type="button" class="bnav-item active" data-nav="home" aria-label="Home"><i class="fas fa-house"></i><span>Home</span></button>
+  <button type="button" class="bnav-item" data-nav="shop" aria-label="Shop birds"><i class="fas fa-store"></i><span>Shop</span></button>
+  <button type="button" class="bnav-item" data-nav="request" aria-label="Make a request">
+    <span class="bnav-plus"><i class="fas fa-plus"></i></span>
+    <span style="margin-top:2px;">Request</span>
+  </button>
+  <button type="button" class="bnav-item" data-nav="noteboard" aria-label="Note board"><i class="fas fa-clipboard-list"></i><span>Notes</span></button>
+  <button type="button" class="bnav-item" data-nav="about" aria-label="About and contact"><i class="fas fa-circle-info"></i><span>Info</span></button>
+</nav>
+
+<!-- SIDE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="drawer-head">
+    <div class="logo">
+      <span class="logo-badge"><img id="drawerLogoImg" src="https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/8d0e13a8-4998-434a-8f2d-4a8f812c69da.png" alt="NFK Logo"></span>
+      <span class="logo-text"><strong>NFK BIRDS <span>UG</span></strong><small>Trusted Breeds</small></span>
+    </div>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  </div>
+  <nav class="drawer-links">
+    <a href="#/home" data-nav="home"><i class="fas fa-house"></i> Home Page</a>
+    <a href="#/shop" data-nav="shop"><i class="fas fa-dove"></i> Birds for Sale (Shop)</a>
+    <a href="#/tech" data-nav="tech"><i class="fas fa-laptop-code"></i> Tech &amp; Websites</a>
+    <a href="#/other" data-nav="other"><i class="fas fa-boxes-stacked"></i> Other Products (NFK Deals)</a>
+    <a href="#/wishlist" data-nav="wishlist"><i class="fas fa-star"></i> Wishlist Edit</a>
+    <a href="#/noteboard" data-nav="noteboard"><i class="fas fa-bullhorn"></i> Note Board</a>
+    <a href="#/gallery" data-nav="gallery"><i class="fas fa-images"></i> Gallery</a>
+    <a href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> TikTok @nfkbirdug</a>
+    <a href="#/request" data-nav="request"><i class="fas fa-paper-plane"></i> Make a Request</a>
+    <a href="#/about" data-nav="about"><i class="fas fa-circle-info"></i> About &amp; Contact</a>
+    <button type="button" class="drawer-install-btn" id="drawerBgToggle" aria-pressed="false"><i class="fas fa-circle-half-stroke"></i> <span id="drawerBgLabel">Change background to white</span></button>
+    <button type="button" class="drawer-install-btn" id="drawerInstall" style="text-align:left;"><i class="fas fa-download"></i> Install the App</button>
+  </nav>
+  <div class="drawer-footer">
+    <strong style="color:var(--gold);">Call:</strong> <a href="tel:0755608988">0755608988</a><br>
+    <strong style="color:var(--gold);">WhatsApp:</strong> <a href="https://wa.me/256768003510" target="_blank" rel="noopener">0768003510</a><br>
+    <strong style="color:var(--gold);">TikTok:</strong> <a href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener">@nfkbirdug</a>
+  </div>
+</aside>
+
+<!-- ORDER / REQUEST QUICK MODAL -->
+<div class="modal" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button type="button" class="modal-close" id="requestModalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title" id="requestModalTitle">Make an order / request</h3>
+    <p class="modal-sub">Fill in your details and we will get back to you on WhatsApp 0768003510.</p>
+    <div class="field">
+      <label for="reqName">Your Name</label>
+      <input type="text" id="reqName" placeholder="e.g. John Mukasa" autocomplete="name">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="reqPhone">Phone / WhatsApp</label>
+        <input type="tel" id="reqPhone" placeholder="e.g. 0768003510" autocomplete="tel" inputmode="tel">
+      </div>
+      <div class="field">
+        <label for="reqInterest">Interested in</label>
+        <select id="reqInterest">
+          <option value="Ducks">Ducks</option>
+          <option value="Geese">Geese</option>
+          <option value="Guineafowls">Guineafowls</option>
+          <option value="Other Birds">Other Birds</option>
+          <option value="Poultry / Other Bird">Birds &amp; Poultry</option>
+          <option value="Incubators & Equipment">Incubators &amp; Equipment</option>
+          <option value="Vet Supplies">Vet Supplies</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Website">A website</option>
+          <option value="App / System">An app / system</option>
+          <option value="Other">Something else</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="reqMessage">Selected item / Message</label>
+      <textarea id="reqMessage" placeholder="Tell us which bird or service you want..."></textarea>
+    </div>
+    <button type="button" class="btn-gold btn-block" id="submitRequestBtn"><i class="fas fa-paper-plane"></i> Send Request</button>
+    <a href="https://wa.me/256768003510?text=Hello%20NFK%20Birds%20Uganda%2C%20I%20would%20like%20to%20order." id="modalWaBtn" target="_blank" rel="noopener" class="btn-gold btn-wa btn-block" style="margin-top:8px;"><i class="fab fa-whatsapp"></i> Chat directly on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ADMIN PASSWORD MODAL -->
+<div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-handle"></div>
+    <h3 class="modal-title" id="passTitle"><i class="fas fa-lock" style="color:var(--gold);margin-right:6px;"></i> Admin Access</h3>
+    <p class="modal-sub">Enter the admin email and password to manage the website.</p>
+    <div class="field">
+      <label for="adminEmailInput">Admin Email</label>
+      <input type="email" id="adminEmailInput" placeholder="admin@yourdomain.com" autocomplete="username" inputmode="email">
+    </div>
+    <div class="field">
+      <label for="adminPassInput">Admin Password</label>
+      <input type="password" id="adminPassInput" placeholder="••••••••••••" autocomplete="current-password">
+    </div>
+    <button type="button" class="btn-gold btn-block" id="unlockAdminBtn"><i class="fas fa-unlock"></i> Unlock Panel</button>
+    <button type="button" class="btn-ghost btn-block" id="cancelPassBtn" style="margin-top:8px;">Cancel</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL MODAL -->
+<div class="modal admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin panel">
+  <div class="modal-box">
+    <div class="admin-head">
+      <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+      <button type="button" class="icon-btn" id="closeAdminBtn" aria-label="Close admin panel"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-pane="birds">Birds</button>
+      <button type="button" class="admin-tab" data-pane="tech">Tech</button>
+      <button type="button" class="admin-tab" data-pane="other">Other</button>
+      <button type="button" class="admin-tab" data-pane="slides">Slider</button>
+      <button type="button" class="admin-tab" data-pane="categories">Categories</button>
+      <button type="button" class="admin-tab" data-pane="wishlist">Wishlist</button>
+      <button type="button" class="admin-tab" data-pane="gallery">Gallery</button>
+      <button type="button" class="admin-tab" data-pane="notes">Note Board</button>
+      <button type="button" class="admin-tab" data-pane="requests">Requests</button>
+      <button type="button" class="admin-tab" data-pane="settings">Logos &amp; Settings</button>
+    </div>
+
+    <!-- BIRDS -->
+    <div class="admin-pane active" data-pane="birds">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-plus-circle"></i> <span id="birdFormTitle">Add a bird</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminBirdName">Name</label><input type="text" id="adminBirdName" placeholder="e.g. Pekin Duck (Pair)"></div>
+          <div class="field"><label for="adminBirdPrice">Price</label><input type="text" id="adminBirdPrice" placeholder="e.g. UGX 180,000"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="adminBirdCat">Category</label>
+            <select id="adminBirdCat">
+              <option value="ducks">Ducks</option>
+              <option value="geese">Geese</option>
+              <option value="guineafowls">Guineafowls</option>
+              <option value="otherbirds">Other Birds</option>
+              <option value="poultry">Birds &amp; Poultry</option>
+            </select>
+          </div>
+          <div class="field"><label for="adminBirdImg">Image URL (or upload below)</label><input type="text" id="adminBirdImg" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="adminBirdFile">Upload image</label><input type="file" id="adminBirdFile" accept="image/*"></div>
+        <div class="admin-preview" id="adminBirdPreview" style="display:none;"><img id="adminBirdPreviewImg" src="" alt="Preview"></div>
+        <div class="field" style="margin-top:12px;"><label for="adminBirdDesc">Short Description</label><input type="text" id="adminBirdDesc" placeholder="Healthy, vet-checked..."></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addBirdBtn"><i class="fas fa-plus"></i> Add Bird</button>
+          <button type="button" class="btn-ghost" id="cancelBirdBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminBirdList"></div>
+    </div>
+
+    <!-- TECH -->
+    <div class="admin-pane" data-pane="tech">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-plus-circle"></i> <span id="techFormTitle">Add a tech service</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminTechName">Name</label><input type="text" id="adminTechName" placeholder="e.g. E-commerce Website"></div>
+          <div class="field"><label for="adminTechPrice">Price</label><input type="text" id="adminTechPrice" placeholder="e.g. 1,200,000 UGX"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="adminTechCat">Category</label>
+            <select id="adminTechCat">
+              <option value="websites">Websites</option>
+              <option value="apps">Apps</option>
+              <option value="systems">Systems</option>
+            </select>
+          </div>
+          <div class="field"><label for="adminTechImg">Image URL (or upload below)</label><input type="text" id="adminTechImg" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="adminTechFile">Upload image</label><input type="file" id="adminTechFile" accept="image/*"></div>
+        <div class="admin-preview" id="adminTechPreview" style="display:none;"><img id="adminTechPreviewImg" src="" alt="Preview"></div>
+        <div class="field" style="margin-top:12px;"><label for="adminTechDesc">Short Description</label><input type="text" id="adminTechDesc" placeholder="Modern, fast, tailored..."></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addTechBtn"><i class="fas fa-plus"></i> Add Service</button>
+          <button type="button" class="btn-ghost" id="cancelTechBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminTechList"></div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="admin-pane" data-pane="other">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-plus-circle"></i> <span id="otherFormTitle">Add other product</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminOtherName">Name</label><input type="text" id="adminOtherName" placeholder="e.g. Egg Incubator 96 eggs"></div>
+          <div class="field"><label for="adminOtherPrice">Price</label><input type="text" id="adminOtherPrice" placeholder="e.g. 450,000 UGX"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="adminOtherCat">Category</label>
+            <select id="adminOtherCat">
+              <option value="incubators">Incubators &amp; Equipment</option>
+              <option value="vet">Vet Supplies</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="field"><label for="adminOtherImg">Image URL (or upload below)</label><input type="text" id="adminOtherImg" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="adminOtherFile">Upload image</label><input type="file" id="adminOtherFile" accept="image/*"></div>
+        <div class="admin-preview" id="adminOtherPreview" style="display:none;"><img id="adminOtherPreviewImg" src="" alt="Preview"></div>
+        <div class="field" style="margin-top:12px;"><label for="adminOtherDesc">Short Description</label><input type="text" id="adminOtherDesc" placeholder="Quality farm product..."></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addOtherBtn"><i class="fas fa-plus"></i> Add Product</button>
+          <button type="button" class="btn-ghost" id="cancelOtherBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminOtherList"></div>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="admin-pane" data-pane="slides">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-images"></i> <span id="slideFormTitle">Add a slider image</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminSlideTitle">Title</label><input type="text" id="adminSlideTitle" placeholder="e.g. Pure White Geese (Pair)"></div>
+          <div class="field"><label for="adminSlidePrice">Price text</label><input type="text" id="adminSlidePrice" placeholder="e.g. UGX 300,000"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="adminSlideBadge">Badge (top-left)</label><input type="text" id="adminSlideBadge" placeholder="e.g. NFK Original"></div>
+          <div class="field"><label for="adminSlideMeta">Meta line</label><input type="text" id="adminSlideMeta" placeholder="e.g. Geese · Pure White"></div>
+        </div>
+        <div class="field"><label for="adminSlideDesc">Description</label><input type="text" id="adminSlideDesc" placeholder="Short selling description..."></div>
+        <div class="field-row">
+          <div class="field"><label for="adminSlideImg">Image URL</label><input type="text" id="adminSlideImg" placeholder="https://..."></div>
+          <div class="field"><label for="adminSlideFile">Or upload image</label><input type="file" id="adminSlideFile" accept="image/*"></div>
+        </div>
+        <div class="admin-preview" id="adminSlidePreview" style="display:none;"><img id="adminSlidePreviewImg" src="" alt="Preview"></div>
+        <div class="field-row" style="margin-top:12px;">
+          <div class="field"><label for="adminSlidePage">Links to page</label>
+            <select id="adminSlidePage">
+              <option value="shop">Shop (Birds)</option>
+              <option value="tech">Tech</option>
+              <option value="other">Other Products</option>
+              <option value="wishlist">Wishlist Edit</option>
+              <option value="gallery">Gallery</option>
+              <option value="request">Request Page</option>
+            </select>
+          </div>
+          <div class="field"><label for="adminSlideFilter">Filter key (optional)</label><input type="text" id="adminSlideFilter" placeholder="ducks / geese / websites"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addSlideBtn"><i class="fas fa-plus"></i> Add Slide</button>
+          <button type="button" class="btn-ghost" id="cancelSlideBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminSlideList"></div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="admin-pane" data-pane="categories">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-plus-circle"></i> <span id="catFormTitle">Add a category</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminCatLabel">Category label</label><input type="text" id="adminCatLabel" placeholder="e.g. Turkeys"></div>
+          <div class="field"><label for="adminCatImg">Image URL</label><input type="text" id="adminCatImg" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="adminCatFile">Upload image (optional)</label><input type="file" id="adminCatFile" accept="image/*"></div>
+        <div class="admin-preview" id="adminCatPreview" style="display:none;"><img id="adminCatPreviewImg" src="" alt="Preview"></div>
+        <div class="field-row" style="margin-top:12px;">
+          <div class="field"><label for="adminCatTarget">Opens page</label>
+            <select id="adminCatTarget">
+              <option value="shop">Shop (Birds)</option>
+              <option value="tech">Tech</option>
+              <option value="other">Other Products</option>
+              <option value="wishlist">Wishlist Edit</option>
+              <option value="noteboard">Note Board</option>
+              <option value="gallery">Gallery</option>
+              <option value="request">Request Page</option>
+              <option value="about">About &amp; Contact</option>
+            </select>
+          </div>
+          <div class="field"><label for="adminCatFilter">Filter key (optional)</label><input type="text" id="adminCatFilter" placeholder="ducks / geese / websites"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addCatBtn"><i class="fas fa-plus"></i> Add Category</button>
+          <button type="button" class="btn-ghost" id="cancelCatBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminCatList"></div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div class="admin-pane" data-pane="wishlist">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-plus-circle"></i> <span id="wishFormTitle">Add a wishlist card</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminWishTitle">Title</label><input type="text" id="adminWishTitle" placeholder="e.g. Pure White Geese (Pair)"></div>
+          <div class="field"><label for="adminWishPrice">Price text</label><input type="text" id="adminWishPrice" placeholder="e.g. UGX 300,000"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="adminWishImg">Image URL</label><input type="text" id="adminWishImg" placeholder="https://..."></div>
+          <div class="field"><label for="adminWishFile">Or upload image</label><input type="file" id="adminWishFile" accept="image/*"></div>
+        </div>
+        <div class="admin-preview" id="adminWishPreview" style="display:none;"><img id="adminWishPreviewImg" src="" alt="Preview"></div>
+        <div class="field-row" style="margin-top:12px;">
+          <div class="field"><label for="adminWishPage">Opens page</label>
+            <select id="adminWishPage">
+              <option value="shop">Shop (Birds)</option>
+              <option value="tech">Tech</option>
+              <option value="other">Other Products</option>
+              <option value="wishlist">Wishlist Edit</option>
+              <option value="gallery">Gallery</option>
+              <option value="request">Request Page</option>
+            </select>
+          </div>
+          <div class="field"><label for="adminWishFilter">Filter key (optional)</label><input type="text" id="adminWishFilter" placeholder="ducks / geese / websites"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addWishBtn"><i class="fas fa-plus"></i> Add Card</button>
+          <button type="button" class="btn-ghost" id="cancelWishBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminWishList"></div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="admin-pane" data-pane="gallery">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-photo-film"></i> <span id="galleryFormTitle">Add gallery image</span></h4>
+        <div class="field-row">
+          <div class="field"><label for="adminGalleryTitle">Title</label><input type="text" id="adminGalleryTitle" placeholder="e.g. Pure White Geese"></div>
+          <div class="field"><label for="adminGalleryCaption">Caption (optional)</label><input type="text" id="adminGalleryCaption" placeholder="Short description"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="adminGalleryImg">Image URL</label><input type="text" id="adminGalleryImg" placeholder="https://..."></div>
+          <div class="field"><label for="adminGalleryFile">Or upload image</label><input type="file" id="adminGalleryFile" accept="image/*"></div>
+        </div>
+        <div class="admin-preview" id="adminGalleryPreview" style="display:none;"><img id="adminGalleryPreviewImg" src="" alt="Preview"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="btn-gold btn-small" id="addGalleryBtn"><i class="fas fa-plus"></i> Add Image</button>
+          <button type="button" class="btn-ghost" id="cancelGalleryBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminGalleryList"></div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="admin-pane" data-pane="notes">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-plus-circle"></i> <span id="noteFormTitle">Add a note</span></h4>
+        <div class="field"><label for="adminNoteTitle">Title / Message</label><input type="text" id="adminNoteTitle" placeholder="e.g. New arrival: Pure White Geese Pair"></div>
+        <div class="field"><label for="adminNoteText">Details</label><textarea id="adminNoteText" placeholder="Write the announcement details..."></textarea></div>
+        <div class="field"><label for="adminNoteIcon">Icon (optional)</label>
+          <select id="adminNoteIcon">
+            <option value="fa-bullhorn">Megaphone</option>
+            <option value="fa-award">Award</option>
+            <option value="fa-calendar-check">Calendar</option>
+            <option value="fa-phone">Phone</option>
+            <option value="fa-truck-fast">Delivery</option>
+            <option value="fa-tags">Price tag</option>
+            <option value="fa-star">Star</option>
+            <option value="fa-circle-info">Info</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold btn-small" id="addNoteBtn"><i class="fas fa-plus"></i> Add Note</button>
+          <button type="button" class="btn-ghost" id="cancelNoteBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-list" id="adminNoteList"></div>
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="admin-pane" data-pane="requests">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-inbox"></i> Customer requests</h4>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Requests sent from the order forms on the website are stored in your Supabase database.</p>
+        <button type="button" class="btn-ghost" id="refreshRequestsBtn"><i class="fas fa-rotate"></i> Refresh requests</button>
+      </div>
+      <div class="admin-list" id="adminRequestList"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="admin-pane" data-pane="settings">
+      <div class="admin-form-card">
+        <h4><i class="fas fa-database"></i> Supabase connection</h4>
+        <p class="sb-status" id="sbStatus">Not checked yet.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" id="testConnBtn"><i class="fas fa-plug"></i> Test connection</button>
+          <button type="button" class="btn-ghost" id="restoreStarterBtn"><i class="fas fa-seedling"></i> Load starter items</button>
+        </div>
+      </div>
+
+      <div class="admin-form-card">
+        <h4><i class="fas fa-image"></i> Welcome Page Image (Emblem)</h4>
+        <div class="field-row">
+          <div class="field"><label for="uploadSplashLogo">Upload welcome image</label><input type="file" id="uploadSplashLogo" accept="image/*"></div>
+          <div class="field"><label for="urlSplashLogo">Or paste image URL</label><input type="text" id="urlSplashLogo" placeholder="https://..."></div>
+        </div>
+        <button type="button" class="btn-ghost" id="saveSplashLogoBtn">Apply welcome image</button>
+      </div>
+
+      <div class="admin-form-card">
+        <h4><i class="fas fa-crown"></i> Site Logo (Header / Categories)</h4>
+        <div class="field-row">
+          <div class="field"><label for="uploadBrandLogo">Upload site logo</label><input type="file" id="uploadBrandLogo" accept="image/*"></div>
+          <div class="field"><label for="urlBrandLogo">Or paste logo URL</label><input type="text" id="urlBrandLogo" placeholder="https://..."></div>
+        </div>
+        <button type="button" class="btn-ghost" id="saveBrandLogoBtn">Apply site logo</button>
+      </div>
+
+      <div class="admin-form-card">
+        <h4><i class="fas fa-user-lock"></i> Account</h4>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:12px;">Signed in as the admin account. Sign out on shared devices.</p>
+        <button type="button" class="btn-ghost" id="signOutBtn" style="border-color:var(--red);color:var(--red);"><i class="fas fa-right-from-bracket"></i> Sign out</button>
+      </div>
+    </div>
+
+    <div class="admin-footer">
+      <button type="button" class="btn-ghost" id="adminCloseBtn"><i class="fas fa-xmark"></i> Close Admin Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-handle"></div>
+    <h3 class="modal-title" id="confirmTitle">Are you sure?</h3>
+    <p class="modal-sub" id="confirmText"></p>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn-ghost" id="confirmCancelBtn" style="flex:1;padding:13px;">Cancel</button>
+      <button type="button" class="btn-gold btn-danger" id="confirmOkBtn" style="flex:1;">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL APP MODAL -->
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="modal-box" style="max-width: 420px;">
+    <div class="modal-handle"></div>
+    <button type="button" class="modal-close" id="installClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="install-head">
+      <img id="installLogo" class="install-logo" src="https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/8d0e13a8-4998-434a-8f2d-4a8f812c69da.png" alt="NFK Birds Uganda app">
+      <h3 class="modal-title" id="installTitle">Get the NFK Birds app</h3>
+      <p class="modal-sub" style="margin-bottom:12px;">Install our app on your phone to order faster, get farm notes and keep browsing even when the network is slow.</p>
+    </div>
+    <div class="install-features">
+      <span class="install-feature"><i class="fas fa-bolt"></i> Instant ordering</span>
+      <span class="install-feature"><i class="fas fa-bell"></i> Farm alerts</span>
+      <span class="install-feature"><i class="fas fa-wifi"></i> Works offline</span>
+    </div>
+    <button type="button" class="btn-gold btn-block" id="installNowBtn" style="display:none;"><i class="fas fa-download"></i> Install App</button>
+    <div class="install-steps" id="installSteps"></div>
+    <button type="button" class="btn-ghost btn-block" id="installLaterBtn" style="margin-top:10px;">Maybe later</button>
+  </div>
+</div>
+
+<!-- GALLERY LIGHTBOX (WIDE VIEW) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+  <div class="lightbox-bar">
+    <button type="button" class="lightbox-back" id="lightboxBack"><i class="fas fa-arrow-left"></i> Back to gallery</button>
+    <div class="lightbox-count" id="lightboxCount">1 / 1</div>
+  </div>
+  <div class="lightbox-stage" id="lightboxStage">
+    <button type="button" class="lb-nav lb-prev" id="lightboxPrev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <img id="lightboxImg" src="" alt="">
+    <button type="button" class="lb-nav lb-next" id="lightboxNext" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="lightbox-cap" id="lightboxCap"></div>
+  <div class="lightbox-foot">
+    <a class="lb-tiktok" id="lightboxTikTok" href="https://www.tiktok.com/@nfkbirdug" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> Follow @nfkbirdug on TikTok</a>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<style>
+  .drawer-install-btn {
+    padding: 12px 14px; border-radius: 12px; width: 100%;
+    font-size: 14px; font-weight: 600; color: var(--text-2);
+    display: flex; align-items: center; gap: 12px; transition: .2s; cursor: pointer;
+  }
+  .drawer-install-btn:hover { background: var(--surface); color: var(--gold); }
+  .drawer-install-btn i { width: 20px; color: var(--gold); }
+  .drawer-footer { display: block; }
+</style>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   CONFIGURATION
+   Only ADMIN_EMAIL needs your attention: it must be the admin user you
+   created in Supabase → Authentication → Users.
+   ===================================================================== */
+const SUPABASE_URL = 'https://tlrgldugsglmcruyavka.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_vHaxwftXzh7qwsl5wVgDOQ_pzxjOFks';
+const ADMIN_EMAIL  = 'noahnfk0020@gmail.com';
+const BUCKET       = 'product-images';
+
+const WA_NUMBER   = '256768003510';
+const CALL_NUMBER = '0755608988';
+const TIKTOK_URL  = 'https://www.tiktok.com/@nfkbirdug';
+
+const TABLES = {
+  farm: 'nfk_farm', tech: 'nfk_tech', other: 'nfk_other', notes: 'nfk_notes',
+  slides: 'nfk_slides', categories: 'nfk_categories', wishlist: 'nfk_wishlist', gallery: 'nfk_gallery'
+};
+const REQUESTS_TABLE = 'nfk_requests';
+const SETTINGS_TABLE = 'nfk_settings';
+
+const CACHE_KEY   = 'nfk_cache_v13';
+const SESSION_KEY = 'nfk_admin_session_v13';
+const FAV_KEY     = 'nfk_favs_v13';
+const SENT_KEY    = 'nfk_sent_count_v13';
+const ADMIN_EMAIL_KEY = 'nfk_admin_email_v13';
+const BG_KEY = 'nfk_light_bg_v13';
+
+const DEFAULT_SPLASH_LOGO = 'https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/e7fe68eb-34d3-4a2a-865e-d71ae7b7b58c.png';
+const DEFAULT_BRAND_LOGO  = 'https://i.supaimg.com/d756cc72-6d19-4a58-9125-0cb7f777b517/8d0e13a8-4998-434a-8f2d-4a8f812c69da.png';
+const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#1a1a1a"/><text x="50%" y="50%" fill="#555" font-size="20" text-anchor="middle" font-family="sans-serif">NFK Birds</text></svg>');
+
+/* Columns that exist in each Supabase table (anything else is ignored on save) */
+const COLS = {
+  farm:       ['id','name','price','cat','desc','img','featured'],
+  tech:       ['id','name','price','cat','desc','img','featured'],
+  other:      ['id','name','price','cat','desc','img','featured'],
+  notes:      ['id','title','text','icon'],
+  slides:     ['id','title','price','badge','meta','desc','img','page','filterKey'],
+  categories: ['id','label','target','filterKey','img'],
+  wishlist:   ['id','title','price','img','page','filterKey'],
+  gallery:    ['id','title','caption','img']
+};
+
+const CAT_LABELS = {
+  ducks:'Ducks', geese:'Geese', guineafowls:'Guineafowls', otherbirds:'Other Birds', poultry:'Birds & Poultry',
+  websites:'Websites', apps:'Apps', systems:'Systems',
+  incubators:'Incubators & Equipment', vet:'Vet Supplies', accessories:'Accessories'
+};
+
+/* ---------- Starter content (loaded into Supabase from Admin → Settings) ---------- */
+const DEFAULTS = {
+  farm: [
+    { id:'g1', name:'Pure White Geese (Pair)', price:'UGX 300,000', cat:'geese', desc:'Pure white Embden geese pair — calm, healthy, farm-raised.', img:'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'g2', name:'African Geese (Pair)', price:'UGX 240,000', cat:'geese', desc:'Strong local geese, disease-resistant and active.', img:'https://images.unsplash.com/photo-1591608971362-f08b2a75731a?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'d1', name:'Pekin Ducks (Pair)', price:'UGX 180,000', cat:'ducks', desc:'Fast-growing white Pekin ducks, healthy and vaccinated.', img:'https://images.unsplash.com/photo-1459682687441-7761439a709d?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'d2', name:'Muscovy Duck (Pair)', price:'UGX 150,000', cat:'ducks', desc:'Hardy Muscovy ducks, calm and great for farm ponds.', img:'https://images.unsplash.com/photo-1563281577-a7be47e20db9?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'d3', name:'Khaki Campbell Duck', price:'UGX 90,000', cat:'ducks', desc:'Excellent layer duck with high egg production.', img:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'gf1', name:'Pearl Guineafowl (Pair)', price:'UGX 130,000', cat:'guineafowls', desc:'Spotted guineafowl, alert and great for pest control.', img:'https://images.unsplash.com/photo-1617470702892-e01504297e84?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'gf2', name:'White Guineafowl', price:'UGX 75,000', cat:'guineafowls', desc:'Rare white guineafowl, healthy farm stock.', img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'gf3', name:'Lavender Guineafowl', price:'UGX 85,000', cat:'guineafowls', desc:'Beautiful grey-lavender plumage guineafowl.', img:'https://images.unsplash.com/photo-1617470702892-e01504297e84?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'ob1', name:'Broad Breasted White Turkey', price:'UGX 350,000', cat:'otherbirds', desc:'Fast-growing premium turkey, healthy and vaccinated.', img:'https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'ob2', name:'Bronze Turkey (Pair)', price:'UGX 620,000', cat:'otherbirds', desc:'Hardy traditional bronze turkeys, excellent breeders.', img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'ob3', name:'Ostrich Chick', price:'UGX 300,000', cat:'otherbirds', desc:'Healthy young ostrich, farm-raised.', img:'https://images.unsplash.com/photo-1520520731457-9283dd14aa66?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'ob4', name:'Peacock (Juvenile)', price:'UGX 600,000', cat:'otherbirds', desc:'Stunning ornamental bird, rare in Uganda.', img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'ob5', name:'Homing Pigeon (Pair)', price:'UGX 95,000', cat:'otherbirds', desc:'Strong flying pigeons, well-trained and healthy.', img:'https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'ob6', name:'African Grey Parrot', price:'UGX 450,000', cat:'otherbirds', desc:'Intelligent, hand-raised, fully socialized.', img:'https://images.unsplash.com/photo-1544923408-75c5cef46f14?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'ob7', name:'Love Birds (Pair)', price:'UGX 120,000', cat:'otherbirds', desc:'Bonded pair, perfect for beginners.', img:'https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'ob8', name:'Yellow Canary', price:'UGX 85,000', cat:'otherbirds', desc:'Beautiful singer with vibrant plumage.', img:'https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'p1', name:'Kuroiler Chicken', price:'UGX 45,000', cat:'poultry', desc:'Dual-purpose fast-growing improved poultry breed.', img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=700&q=80', featured:true }
+  ],
+  tech: [
+    { id:'t1', name:'E-commerce Website', price:'1,200,000 UGX', cat:'websites', desc:'Online store with payments, cart & admin panel.', img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'t2', name:'School Management App', price:'2,500,000 UGX', cat:'apps', desc:'Students, staff, fees & reports system.', img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'t3', name:'Restaurant POS System', price:'950,000 UGX', cat:'systems', desc:'Bookings, menus, stock & payments.', img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'t4', name:'Business Portfolio Website', price:'450,000 UGX', cat:'websites', desc:'Modern 5-page site with SEO and contact forms.', img:'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t5', name:'Delivery Tracking App', price:'3,000,000 UGX', cat:'apps', desc:'Real-time tracking for logistics & boda deliveries.', img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t6', name:'Farm Management System', price:'1,800,000 UGX', cat:'systems', desc:'Track birds, eggs, feeds, sales and staff in one place.', img:'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'t7', name:'Hotel & Lodge Booking System', price:'1,400,000 UGX', cat:'systems', desc:'Room bookings, availability calendar and online payments.', img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t8', name:'Church / NGO Website', price:'550,000 UGX', cat:'websites', desc:'Donations, events, sermons and members section.', img:'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t9', name:'School Fees Collection App', price:'1,600,000 UGX', cat:'apps', desc:'Mobile money collection with receipts and reports.', img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t10', name:'Landing Page (1 Page)', price:'250,000 UGX', cat:'websites', desc:'High-converting single page with WhatsApp button.', img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t11', name:'Logo, Branding & Graphics', price:'150,000 UGX', cat:'websites', desc:'Logo, colours, business cards and social media kit.', img:'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'t12', name:'Domain, Hosting & Email Setup', price:'180,000 UGX', cat:'websites', desc:'Domain registration, hosting and professional email.', img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80', featured:false }
+  ],
+  other: [
+    { id:'o3', name:'Egg Incubator (96 eggs)', price:'450,000 UGX', cat:'incubators', desc:'Automatic turning incubator with digital display.', img:'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'o4', name:'Vet Supplies & Vaccines', price:'35,000 UGX', cat:'vet', desc:'Vitamins, dewormers and vaccines for healthy birds.', img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80', featured:true },
+    { id:'o5', name:'Farm Drinkers & Feeders', price:'60,000 UGX', cat:'accessories', desc:'Durable plastic drinkers and feeders for poultry.', img:'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=700&q=80', featured:false },
+    { id:'o6', name:'Tech Accessories & Gadgets', price:'120,000 UGX', cat:'accessories', desc:'Routers, cameras and accessories for digital setups.', img:'https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=700&q=80', featured:false }
+  ],
+  notes: [
+    { id:'n1', title:'Trusted Breeds, Happy Farm', text:'All birds are vet-checked and raised on our certified farm in Kampala.', icon:'fa-award' },
+    { id:'n2', title:'Pure White Geese Pair — UGX 300,000', text:'Now available: calm, pure white Embden geese pairs. Call 0755608988.', icon:'fa-calendar-check' },
+    { id:'n3', title:'New arrival: Ducks, Guineafowls & Other Birds', text:'Fresh stock now available — call 0755608988 or WhatsApp 0768003510.', icon:'fa-bullhorn' },
+    { id:'n4', title:'Direct WhatsApp & Call support', text:'WhatsApp 0768003510 or Call 0755608988 for instant orders and quotes.', icon:'fa-phone' }
+  ],
+  slides: [
+    { id:'s1', title:'Pure White Geese (Pair)', price:'UGX 300,000', badge:'NFK Original', meta:'Geese · Pure White Pair · UGX 300,000', desc:'Pure white Embden geese pair — calm temperament, healthy, farm-raised and ready for your home.', img:'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'geese' },
+    { id:'s2', title:'Pekin Ducks (Pair)', price:'UGX 180,000', badge:'Ducks · Live Stock', meta:'Ducks · Fast-Growing · UGX 180,000', desc:'Healthy white Pekin ducks pair, vaccinated and ready for your farm.', img:'https://images.unsplash.com/photo-1459682687441-7761439a709d?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'ducks' },
+    { id:'s3', title:'Pearl Guineafowl', price:'UGX 130,000', badge:'Guineafowls', meta:'Guineafowls · Farm Fresh · UGX 130,000', desc:'Spotted pearl guineafowl pair — alert, hardy and great for pest control.', img:'https://images.unsplash.com/photo-1617470702892-e01504297e84?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'guineafowls' },
+    { id:'s4', title:'Broad Breasted White Turkey', price:'UGX 350,000', badge:'Other Birds', meta:'Other Birds · Turkeys · UGX 350,000', desc:'Fast-growing premium white turkey, healthy and vaccinated.', img:'https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'otherbirds' },
+    { id:'s5', title:'Ostrich Chick', price:'UGX 300,000', badge:'Other Birds', meta:'Other Birds · Live Stock · UGX 300,000', desc:'Healthy young ostrich chick, farm-raised on our certified Uganda farm.', img:'https://images.unsplash.com/photo-1520520731457-9283dd14aa66?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'otherbirds' },
+    { id:'s6', title:'Peacock (Juvenile)', price:'UGX 600,000', badge:'Other Birds', meta:'Other Birds · Ornamental · UGX 600,000', desc:'Stunning juvenile peacock, rare ornamental bird in Uganda.', img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'otherbirds' },
+    { id:'s7', title:'Homing Pigeon (Pair)', price:'UGX 95,000', badge:'Other Birds', meta:'Other Birds · Pigeons · UGX 95,000', desc:'Strong flying homing pigeons pair, well-trained and healthy.', img:'https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=1000&q=80', page:'shop', filterKey:'otherbirds' },
+    { id:'s8', title:'Tech & Websites', price:'450,000 UGX', badge:'NFK Digital', meta:'Tech & Websites · Custom Build', desc:'Fast, modern websites, e-commerce stores and school/farm management systems.', img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80', page:'tech', filterKey:'websites' }
+  ],
+  categories: [
+    { id:'c1', label:'Birds & poultry', target:'shop', filterKey:'all', img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=300&q=80' },
+    { id:'c2', label:'Ducks', target:'shop', filterKey:'ducks', img:'https://images.unsplash.com/photo-1459682687441-7761439a709d?auto=format&fit=crop&w=300&q=80' },
+    { id:'c3', label:'Tech & websites', target:'tech', filterKey:'websites', img:'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=300&q=80' },
+    { id:'c4', label:'Apps & systems', target:'tech', filterKey:'apps', img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=300&q=80' },
+    { id:'c5', label:'Guineafowls', target:'shop', filterKey:'guineafowls', img:'https://images.unsplash.com/photo-1617470702892-e01504297e84?auto=format&fit=crop&w=300&q=80' },
+    { id:'c6', label:'Other birds', target:'shop', filterKey:'otherbirds', img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80' },
+    { id:'c7', label:'Note board', target:'noteboard', filterKey:'', img:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80' },
+    { id:'c8', label:'Custom request', target:'request', filterKey:'', img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80' }
+  ],
+  wishlist: [
+    { id:'w1', title:'Pure White Geese (Pair)', price:'UGX 300,000', img:'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=700&q=80', page:'shop', filterKey:'geese' },
+    { id:'w2', title:'Pekin Ducks (Pair)', price:'UGX 180,000', img:'https://images.unsplash.com/photo-1459682687441-7761439a709d?auto=format&fit=crop&w=700&q=80', page:'shop', filterKey:'ducks' },
+    { id:'w3', title:'Egg Incubator (96 eggs)', price:'450,000 UGX', img:'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=700&q=80', page:'other', filterKey:'incubators' },
+    { id:'w4', title:'E-commerce Website', price:'1,200,000 UGX', img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80', page:'tech', filterKey:'websites' },
+    { id:'w5', title:'Pearl Guineafowl (Pair)', price:'UGX 130,000', img:'https://images.unsplash.com/photo-1617470702892-e01504297e84?auto=format&fit=crop&w=700&q=80', page:'shop', filterKey:'guineafowls' }
+  ],
+  gallery: [
+    { id:'gal1', title:'Pure White Geese', caption:'Our Embden geese pair', img:'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal2', title:'Pekin Ducks', caption:'Fast-growing white ducks', img:'https://images.unsplash.com/photo-1459682687441-7761439a709d?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal3', title:'Pearl Guineafowl', caption:'Alert and healthy', img:'https://images.unsplash.com/photo-1617470702892-e01504297e84?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal4', title:'Turkey Farm', caption:'Broad breasted whites', img:'https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal5', title:'Ostrich Chick', caption:'Young ostrich on our farm', img:'https://images.unsplash.com/photo-1520520731457-9283dd14aa66?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal6', title:'Peacock', caption:'Ornamental beauty', img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal7', title:'Homing Pigeons', caption:'Well-trained flyers', img:'https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=1200&q=80' },
+    { id:'gal8', title:'African Grey Parrot', caption:'Hand-raised, socialized', img:'https://images.unsplash.com/photo-1544923408-75c5cef46f14?auto=format&fit=crop&w=1200&q=80' }
+  ]
+};
+
+/* ---------- Admin forms: one config drives add / edit / save / delete / list ---------- */
+const FORMS = {
+  farm: { table:TABLES.farm, primary:'name', required:'name', folder:'birds', imgRequired:false, starable:true,
+    addLabel:'Add Bird', addTitle:'Add a bird', editTitle:'Edit bird', title:'birdFormTitle', save:'addBirdBtn', cancel:'cancelBirdBtn',
+    f:{ name:'adminBirdName', price:'adminBirdPrice', cat:'adminBirdCat', img:'adminBirdImg', desc:'adminBirdDesc' },
+    file:'adminBirdFile', prev:'adminBirdPreview', prevImg:'adminBirdPreviewImg', list:'adminBirdList', emptyText:'No birds yet.',
+    sub: it => [it.price, CAT_LABELS[it.cat] || it.cat].filter(Boolean).join(' · ') },
+  tech: { table:TABLES.tech, primary:'name', required:'name', folder:'tech', imgRequired:false, starable:true,
+    addLabel:'Add Service', addTitle:'Add a tech service', editTitle:'Edit tech service', title:'techFormTitle', save:'addTechBtn', cancel:'cancelTechBtn',
+    f:{ name:'adminTechName', price:'adminTechPrice', cat:'adminTechCat', img:'adminTechImg', desc:'adminTechDesc' },
+    file:'adminTechFile', prev:'adminTechPreview', prevImg:'adminTechPreviewImg', list:'adminTechList', emptyText:'No tech services yet.',
+    sub: it => [it.price, CAT_LABELS[it.cat] || it.cat].filter(Boolean).join(' · ') },
+  other: { table:TABLES.other, primary:'name', required:'name', folder:'products', imgRequired:false, starable:true,
+    addLabel:'Add Product', addTitle:'Add other product', editTitle:'Edit product', title:'otherFormTitle', save:'addOtherBtn', cancel:'cancelOtherBtn',
+    f:{ name:'adminOtherName', price:'adminOtherPrice', cat:'adminOtherCat', img:'adminOtherImg', desc:'adminOtherDesc' },
+    file:'adminOtherFile', prev:'adminOtherPreview', prevImg:'adminOtherPreviewImg', list:'adminOtherList', emptyText:'No products yet.',
+    sub: it => [it.price, CAT_LABELS[it.cat] || it.cat].filter(Boolean).join(' · ') },
+  slides: { table:TABLES.slides, primary:'title', required:'title', folder:'slides', imgRequired:true, minKeep:1,
+    addLabel:'Add Slide', addTitle:'Add a slider image', editTitle:'Edit slider image', title:'slideFormTitle', save:'addSlideBtn', cancel:'cancelSlideBtn',
+    f:{ title:'adminSlideTitle', price:'adminSlidePrice', badge:'adminSlideBadge', meta:'adminSlideMeta', desc:'adminSlideDesc', img:'adminSlideImg', page:'adminSlidePage', filterKey:'adminSlideFilter' },
+    file:'adminSlideFile', prev:'adminSlidePreview', prevImg:'adminSlidePreviewImg', list:'adminSlideList', emptyText:'No slider images yet.',
+    sub: it => [it.price, it.page || 'shop'].filter(Boolean).join(' · ') },
+  categories: { table:TABLES.categories, primary:'label', required:'label', folder:'categories', imgRequired:true, minKeep:1, round:true,
+    addLabel:'Add Category', addTitle:'Add a category', editTitle:'Edit category', title:'catFormTitle', save:'addCatBtn', cancel:'cancelCatBtn',
+    f:{ label:'adminCatLabel', img:'adminCatImg', target:'adminCatTarget', filterKey:'adminCatFilter' },
+    file:'adminCatFile', prev:'adminCatPreview', prevImg:'adminCatPreviewImg', list:'adminCatList', emptyText:'No categories yet.',
+    sub: it => it.target + (it.filterKey ? ' · ' + it.filterKey : '') },
+  wishlist: { table:TABLES.wishlist, primary:'title', required:'title', folder:'wishlist', imgRequired:true,
+    addLabel:'Add Card', addTitle:'Add a wishlist card', editTitle:'Edit wishlist card', title:'wishFormTitle', save:'addWishBtn', cancel:'cancelWishBtn',
+    f:{ title:'adminWishTitle', price:'adminWishPrice', img:'adminWishImg', page:'adminWishPage', filterKey:'adminWishFilter' },
+    file:'adminWishFile', prev:'adminWishPreview', prevImg:'adminWishPreviewImg', list:'adminWishList', emptyText:'No wishlist cards yet.',
+    sub: it => [it.price, it.page || 'shop'].filter(Boolean).join(' · ') },
+  gallery: { table:TABLES.gallery, primary:'title', required:'title', folder:'gallery', imgRequired:true,
+    addLabel:'Add Image', addTitle:'Add gallery image', editTitle:'Edit gallery image', title:'galleryFormTitle', save:'addGalleryBtn', cancel:'cancelGalleryBtn',
+    f:{ title:'adminGalleryTitle', caption:'adminGalleryCaption', img:'adminGalleryImg' },
+    file:'adminGalleryFile', prev:'adminGalleryPreview', prevImg:'adminGalleryPreviewImg', list:'adminGalleryList', emptyText:'No gallery images yet.',
+    sub: it => it.caption || 'No caption' },
+  notes: { table:TABLES.notes, primary:'title', required:'title', noImage:true,
+    addLabel:'Add Note', addTitle:'Add a note', editTitle:'Edit note', title:'noteFormTitle', save:'addNoteBtn', cancel:'cancelNoteBtn',
+    f:{ title:'adminNoteTitle', text:'adminNoteText', icon:'adminNoteIcon' },
+    list:'adminNoteList', emptyText:'No notes yet.', sub: it => it.text || '' }
+};
+
+/* ==================== STATE ==================== */
+const state = Object.assign({ settings:{}, requests:[] }, clone(DEFAULTS));
+const editing = {};
+const hero = { slides: [], index: 0, timer: null, elapsed: 0, paused: false };
+const lb = { index: 0 };
+let favs = new Set();
+let shopFilter = 'all', techFilter = 'all', otherFilter = 'all';
+let deferredPrompt = null;
+let confirmResolve = null;
+let lastSync = 0;
+let manifestUrl = null;
+
+const SHOP_PILLS  = [['all','All Birds'],['ducks','Ducks'],['geese','Geese'],['guineafowls','Guineafowls'],['otherbirds','Other Birds'],['poultry','Poultry']];
+const TECH_PILLS  = [['all','All Tech'],['websites','Websites'],['apps','Apps'],['systems','Systems']];
+const OTHER_PILLS = [['all','All Products'],['incubators','Incubators & Equipment'],['vet','Vet Supplies'],['accessories','Accessories']];
+const SHOP_TITLES  = { all:'Birds & Poultry — All Birds', ducks:'Ducks', geese:'Geese', guineafowls:'Guineafowls', otherbirds:'Other Birds', poultry:'Poultry' };
+const TECH_TITLES  = { all:'Tech Services — Apps & Websites', websites:'Websites', apps:'Apps', systems:'Systems' };
+const OTHER_TITLES = { all:'Other Products We Deal In', incubators:'Incubators & Equipment', vet:'Vet Supplies', accessories:'Accessories' };
+const PAGES = ['home','shop','tech','other','wishlist','noteboard','gallery','request','about'];
+
+/* ==================== HELPERS ==================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+function uid() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function arr(x) { if (!Array.isArray(x)) throw new Error('Unexpected response from the server.'); return x; }
+function waUrl(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+function emptyState(msg) { return '<div class="empty-state">' + esc(msg) + '</div>'; }
+function pickRow(key, item) {
+  const row = {};
+  COLS[key].forEach(c => { if (item[c] !== undefined) row[c] = item[c]; });
+  return row;
+}
+function markInvalid(el) {
+  if (!el) return;
+  el.classList.add('invalid');
+  el.focus();
+  el.addEventListener('input', () => el.classList.remove('invalid'), { once: true });
+}
+function openExternal(url) {
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function toast(msg, type) {
+  const wrap = $('toastWrap');
+  if (!wrap) return;
+  const icons = { info:'fa-circle-info', success:'fa-circle-check', error:'fa-circle-exclamation' };
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || 'info');
+  el.setAttribute('role', 'status');
+  el.innerHTML = '<i class="fas ' + (icons[type] || icons.info) + '"></i><span>' + esc(msg) + '</span>';
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .3s, transform .3s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-12px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3600);
+}
+/* Disables a button and shows a spinner while an action runs */
+function busy(btn, on) {
+  if (!btn) return;
+  if (on) {
+    if (btn.dataset.busy) return;
+    btn.dataset.busy = '1';
+    btn._idle = btn.innerHTML;
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Please wait…';
+  } else {
+    if (!btn.dataset.busy) return;
+    delete btn.dataset.busy;
+    btn.classList.remove('is-loading');
+    btn.disabled = false;
+    if (btn._idle !== undefined) btn.innerHTML = btn._idle;
+    btn._idle = undefined;
+  }
+}
+/* Image that fails to load falls back to the placeholder, for every image on the page */
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t && t.tagName === 'IMG' && t.dataset.fb !== '1') { t.dataset.fb = '1'; t.src = FALLBACK_IMG; }
+}, true);
+
+/* ==================== SUPABASE CLIENT ==================== */
+function friendly(status, data) {
+  const raw = data && typeof data === 'object'
+    ? (data.message || data.msg || data.error_description || data.error || data.hint || '')
+    : (typeof data === 'string' ? data : '');
+  if (status === 400 && /invalid login/i.test(raw)) return 'Email or password is incorrect. Check both, or reset the admin password in Supabase.';
+  if (status === 400 && /email not confirmed/i.test(raw)) return 'This admin email is not confirmed. In Supabase open Authentication → Users and confirm the user.';
+  if (status === 401 || status === 403) return 'Permission denied. Please sign in to the admin panel again.';
+  if (status === 404) return 'Not found on the server. Check the table name in the SQL setup.';
+  return raw || ('Server error (' + status + ').');
+}
+
+const sb = {
+  session: null,
+
+  async req(method, url, opt) {
+    opt = opt || {};
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const headers = { apikey: SUPABASE_KEY };
+    if (opt.token) headers.Authorization = 'Bearer ' + opt.token;
+    if (opt.prefer) headers.Prefer = opt.prefer;
+    if (opt.accept !== false) headers.Accept = 'application/json';
+    let body;
+    if (opt.body !== undefined) {
+      if (opt.raw) { body = opt.body; headers['Content-Type'] = opt.type || 'application/octet-stream'; }
+      else { body = JSON.stringify(opt.body); headers['Content-Type'] = 'application/json'; }
+    }
+    try {
+      const res = await fetch(url, { method, headers, body, signal: ctrl.signal });
+      const text = await res.text();
+      let data = null;
+      if (text) { try { data = JSON.parse(text); } catch (e) { data = text; } }
+      if (!res.ok) {
+        const err = new Error(friendly(res.status, data));
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    } catch (e) {
+      if (e.name === 'AbortError') throw new Error('The server took too long to answer. Check your connection and try again.');
+      if (e instanceof TypeError) throw new Error('No internet connection, or the server cannot be reached.');
+      throw e;
+    } finally { clearTimeout(timer); }
+  },
+
+  select(table, query) {
+    return this.req('GET', SUPABASE_URL + '/rest/v1/' + table + '?' + query);
+  },
+  upsert(table, rows, token) {
+    const conflict = table === SETTINGS_TABLE ? 'key' : 'id';
+    return this.req('POST', SUPABASE_URL + '/rest/v1/' + table + '?on_conflict=' + conflict,
+      { token, body: rows, prefer: 'resolution=merge-duplicates,return=minimal', accept: false });
+  },
+  remove(table, id, token) {
+    return this.req('DELETE', SUPABASE_URL + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id),
+      { token, prefer: 'return=minimal', accept: false });
+  },
+  /* Customers can insert requests with the public key (no login needed) */
+  insert(table, row) {
+    return this.req('POST', SUPABASE_URL + '/rest/v1/' + table, { body: row, prefer: 'return=minimal', accept: false });
+  },
+
+  async signIn(email, password) {
+    const d = await this.req('POST', SUPABASE_URL + '/auth/v1/token?grant_type=password', { body: { email, password } });
+    this.store(d);
+    return d;
+  },
+  async refresh() {
+    const s = this.stored();
+    if (!s || !s.refresh_token) return null;
+    try {
+      const d = await this.req('POST', SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh_token } });
+      this.store(d);
+      return d;
+    } catch (e) {
+      if (e.status === 400 || e.status === 401 || e.status === 403) this.clear();
+      return null;
+    }
+  },
+  async token() {
+    const s = this.stored();
+    if (s && s.access_token && s.expires_at * 1000 - 60000 > Date.now()) return s.access_token;
+    const d = await this.refresh();
+    if (d && d.access_token) return d.access_token;
+    throw new Error('Your admin session has ended. Please sign in again.');
+  },
+  store(d) {
+    if (!d || !d.access_token) return;
+    this.session = {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600)
+    };
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(this.session)); } catch (e) {}
+  },
+  stored() {
+    if (!this.session) {
+      try { this.session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { this.session = null; }
+    }
+    return this.session;
+  },
+  clear() {
+    this.session = null;
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  },
+  signedIn() { const s = this.stored(); return !!(s && s.refresh_token); },
+
+  async upload(file, folder) {
+    const token = await this.token();
+    const ext = ((file.name || '').split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'jpg';
+    const path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    await this.req('POST', SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + path,
+      { token, body: file, raw: true, type: file.type || 'image/jpeg', accept: false });
+    return SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+  }
+};
+
+/* ==================== DATA: CACHE + REMOTE LOAD ==================== */
+function saveCache() {
+  try {
+    const data = {};
+    Object.keys(TABLES).forEach(k => { data[k] = state[k]; });
+    data.settings = state.settings;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+function loadCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (!c) return false;
+    Object.keys(TABLES).forEach(k => { if (Array.isArray(c[k])) state[k] = c[k]; });
+    state.settings = c.settings || {};
+    return true;
+  } catch (e) { return false; }
+}
+async function loadRemote() {
+  const keys = Object.keys(TABLES);
+  const results = await Promise.all([
+    sb.select(SETTINGS_TABLE, 'select=key,value'),
+    ...keys.map(k => sb.select(TABLES[k], 'select=*&order=created_at.asc'))
+  ]);
+  const settings = {};
+  arr(results[0]).forEach(r => { settings[r.key] = r.value; });
+  keys.forEach((k, i) => { state[k] = arr(results[i + 1]).map(r => Object.assign({ featured: false }, r)); });
+  state.settings = settings;
+  saveCache();
+}
+async function refreshPublic(force) {
+  if (!force && Date.now() - lastSync < 30000) return;
+  lastSync = Date.now();
+  try { await loadRemote(); renderAll(); }
+  catch (e) { console.warn('[NFK] Could not refresh content:', e.message); }
+}
+
+/* ==================== PUBLIC RENDERING ==================== */
+function renderAll() {
+  renderLogos();
+  renderHero();
+  renderCategories();
+  renderCurated();
+  renderWishlistPage();
+  renderNotes();
+  renderGallery();
+  renderShop();
+  renderTech();
+  renderOther();
+  updateSentBadge();
+}
+function renderPublic(key) {
+  switch (key) {
+    case 'farm': renderShop(); break;
+    case 'tech': renderTech(); break;
+    case 'other': renderOther(); break;
+    case 'notes': renderNotes(); break;
+    case 'slides': renderHero(); break;
+    case 'categories': renderCategories(); break;
+    case 'wishlist': renderCurated(); renderWishlistPage(); break;
+    case 'gallery': renderGallery(); break;
+  }
+}
+function renderLogos() {
+  const splash = state.settings.splashLogo || DEFAULT_SPLASH_LOGO;
+  const brand = state.settings.brandLogo || DEFAULT_BRAND_LOGO;
+  const s = $('splashLogoImg'); if (s) s.src = splash;
+  ['headerLogoImg', 'footerLogoImg', 'drawerLogoImg', 'installLogo'].forEach(id => {
+    const el = $(id); if (el && el.getAttribute('src') !== brand) el.src = brand;
+  });
+}
+function renderHero() {
+  const stage = $('nfxStage'), thumbs = $('nfxThumbs');
+  if (!stage || !thumbs) return;
+  const slides = state.slides.length ? state.slides : DEFAULTS.slides;
+  hero.slides = slides;
+  stage.innerHTML = slides.map((s, i) => `
+    <div class="nfx-slide" data-slide="${i}" aria-hidden="true">
+      <img src="${esc(s.img)}" alt="${esc(s.title)}" draggable="false" ${i ? 'loading="lazy"' : ''}>
+      <div class="nfx-top-bar">
+        <div class="nfx-original-badge"><span class="nfk-n">N</span> ${esc(s.badge || 'NFK Original')}</div>
+        <div class="nfx-live-pill"><span class="dot"></span> LIVE</div>
+      </div>
+      <div class="nfx-content">
+        <div class="nfx-meta-row"><span class="match"><i class="fas fa-check-circle"></i> ${esc(s.meta || '')}</span></div>
+        <h2 class="nfx-title">${esc(s.title)}</h2>
+        <p class="nfx-desc">${esc(s.desc || '')}</p>
+        <div class="nfx-actions">
+          <button type="button" class="nfx-btn-play" data-slide-order="${i}"><i class="fas fa-bag-shopping"></i> Order${s.price ? ' · ' + esc(s.price) : ''}</button>
+          <button type="button" class="nfx-btn-info" data-slide-view="${i}"><i class="fas fa-circle-info"></i> More Info</button>
+        </div>
+      </div>
+    </div>`).join('') + `
+    <div class="nfx-controls-bar">
+      <div class="nfx-progress-track"><div class="nfx-progress-fill" id="nfxProgressFill"></div></div>
+      <div class="nfx-arrows">
+        <button type="button" class="nfx-arrow" data-slide-step="-1" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="nfx-arrow" data-slide-step="1" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>`;
+  thumbs.innerHTML = slides.map((s, i) => `
+    <button type="button" class="nfx-thumb" data-slide-thumb="${i}" aria-label="Show ${esc(s.title)}">
+      <img src="${esc(s.img)}" alt="" loading="lazy" draggable="false">
+      <span>${esc(String(s.title || '').split(' ')[0])}</span>
+    </button>`).join('');
+  showSlide(0);
+}
+function showSlide(i) {
+  const els = document.querySelectorAll('#nfxStage .nfx-slide');
+  const n = els.length;
+  if (!n) return;
+  hero.index = ((i % n) + n) % n;
+  els.forEach((el, k) => {
+    const on = k === hero.index;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-hidden', on ? 'false' : 'true');
+    el.inert = !on;
+  });
+  document.querySelectorAll('#nfxThumbs .nfx-thumb').forEach((el, k) => el.classList.toggle('active', k === hero.index));
+  hero.elapsed = 0;
+  const f = $('nfxProgressFill'); if (f) f.style.width = '0%';
+}
+function startHeroTimer() {
+  if (hero.timer) return;
+  hero.timer = setInterval(() => {
+    if (hero.paused || document.hidden) return;
+    hero.elapsed += 50;
+    const f = $('nfxProgressFill');
+    if (f) f.style.width = Math.min(100, hero.elapsed / 45) + '%';
+    if (hero.elapsed >= 4500) showSlide(hero.index + 1);
+  }, 50);
+}
+function renderCategories() {
+  const list = state.categories.length ? state.categories : DEFAULTS.categories;
+  $('categoryGrid').innerHTML = list.map(c => `
+    <button type="button" class="cat" data-cat="${esc(c.id)}" aria-label="${esc(c.label)}">
+      <span class="cat-img-wrap"><img src="${esc(c.img)}" alt="" loading="lazy"></span>
+      <span class="cat-label">${esc(c.label)}</span>
+    </button>`).join('');
+}
+function wishCard(w) {
+  return `
+    <button type="button" class="curated-card" data-wish="${esc(w.id)}" aria-label="Order ${esc(w.title)}">
+      <img src="${esc(w.img)}" alt="" loading="lazy">
+      <span class="curated-overlay">
+        <span class="cw-title">${esc(w.title)}</span>
+        <span class="cw-price">${esc(w.price || '')}</span>
+      </span>
+      <span class="curated-plus"><i class="fas fa-plus"></i></span>
+    </button>`;
+}
+function renderCurated() {
+  const list = state.wishlist.length ? state.wishlist : DEFAULTS.wishlist;
+  $('curatedScroll').innerHTML = list.map(wishCard).join('');
+}
+function renderWishlistPage() {
+  const list = state.wishlist.length ? state.wishlist : DEFAULTS.wishlist;
+  $('wishlistPageScroll').innerHTML = list.map(wishCard).join('') || emptyState('Nothing here yet.');
+}
+function renderNotes() {
+  const items = state.notes.length ? state.notes : DEFAULTS.notes;
+  const acc = ['purple', 'blue', 'orange'];
+  $('noteList').innerHTML = items.map((n, i) => `
+    <div class="note-card accent-${acc[i % 3]}">
+      <div class="note-icon accent-${acc[i % 3]}"><i class="fas ${esc(n.icon || 'fa-bullhorn')}"></i></div>
+      <div>
+        <h4>${esc(n.title)}</h4>
+        <p>${esc(n.text || '')}</p>
+        <div class="note-meta">NFK Birds Uganda · Official note</div>
+      </div>
+    </div>`).join('') || emptyState('No notes yet.');
+}
+function galleryItems() { return state.gallery.length ? state.gallery : DEFAULTS.gallery; }
+function renderGallery() {
+  $('galleryGrid').innerHTML = galleryItems().map((g, i) => `
+    <button type="button" class="gallery-item" data-gallery="${i}" aria-label="View ${esc(g.title)} full size">
+      <img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy">
+      <span class="gallery-item-cap">${esc(g.title)}${g.caption ? '<span>' + esc(g.caption) + '</span>' : ''}</span>
+    </button>`).join('') || emptyState('Gallery is empty.');
+}
+function pillsHtml(group, list, active) {
+  return list.map(([k, l]) =>
+    `<button type="button" class="pill${k === active ? ' active' : ''}" data-group="${group}" data-pill="${k}" aria-pressed="${k === active}">${esc(l)}</button>`
+  ).join('');
+}
+function productCard(it, kind) {
+  const fav = favs.has(it.id);
+  return `
+    <article class="product-card">
+      <div class="product-media">
+        <img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">
+        <span class="badge-avail"><span class="dot"></span> Available</span>
+        <button type="button" class="fav-btn${fav ? ' active' : ''}" data-fav="${esc(it.id)}" aria-label="Save ${esc(it.name)} to wishlist" aria-pressed="${fav}"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${esc(CAT_LABELS[it.cat] || it.cat || '')}</div>
+        <h3>${esc(it.name)}</h3>
+        <p>${esc(it.desc || '')}</p>
+        <div class="product-foot">
+          <div class="price">${esc(it.price || '')}</div>
+          <button type="button" class="plus-btn" data-order="${kind}" data-id="${esc(it.id)}" aria-label="Order ${esc(it.name)}"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </article>`;
+}
+function productGrid(gridId, key, filter, kind, emptyMsg) {
+  const items = state[key].filter(x => filter === 'all' || x.cat === filter);
+  $(gridId).innerHTML = items.length ? items.map(it => productCard(it, kind)).join('') : emptyState(emptyMsg);
+}
+function renderShop() {
+  $('shopPills').innerHTML = pillsHtml('shop', SHOP_PILLS, shopFilter);
+  productGrid('shopGrid', 'farm', shopFilter, 'farm', 'No birds in this category yet.');
+  $('shopPageTitle').textContent = SHOP_TITLES[shopFilter] || 'Birds & Poultry';
+}
+function renderTech() {
+  $('techPills').innerHTML = pillsHtml('tech', TECH_PILLS, techFilter);
+  productGrid('techGrid', 'tech', techFilter, 'tech', 'No services in this category yet.');
+  $('techPageTitle').textContent = TECH_TITLES[techFilter] || 'Tech Services';
+}
+function renderOther() {
+  $('otherPills').innerHTML = pillsHtml('other', OTHER_PILLS, otherFilter);
+  productGrid('otherGrid', 'other', otherFilter, 'other', 'No products in this category yet.');
+  $('otherPageTitle').textContent = OTHER_TITLES[otherFilter] || 'Other Products';
+}
+function setFilter(group, value) {
+  if (group === 'shop') { shopFilter = value; renderShop(); }
+  if (group === 'tech') { techFilter = value; renderTech(); }
+  if (group === 'other') { otherFilter = value; renderOther(); }
+}
+function toggleFav(id) {
+  if (favs.has(id)) { favs.delete(id); toast('Removed from your saved items.', 'info'); }
+  else { favs.add(id); toast('Saved to your wishlist.', 'success'); }
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {}
+  document.querySelectorAll('[data-fav="' + id + '"]').forEach(b => {
+    b.classList.toggle('active', favs.has(id));
+    b.setAttribute('aria-pressed', favs.has(id));
+  });
+}
+
+/* ==================== NAVIGATION ==================== */
+function setModal(el, on) {
+  if (!el) return;
+  el.classList.toggle('show', !!on);
+  syncScrollLock();
+}
+function syncScrollLock() {
+  const open = document.querySelector('.modal.show, .lightbox.show, .drawer.open');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function openDrawer() {
+  $('drawer').classList.add('open');
+  $('drawerOverlay').classList.add('show');
+  $('menuBtn').setAttribute('aria-expanded', 'true');
+  syncScrollLock();
+}
+function closeDrawer() {
+  $('drawer').classList.remove('open');
+  $('drawerOverlay').classList.remove('show');
+  $('menuBtn').setAttribute('aria-expanded', 'false');
+  syncScrollLock();
+}
+function hideSearch() { $('searchDropdown').classList.remove('show'); }
+
+function navigateTo(page, opts, fromHistory) {
+  opts = opts || {};
+  const target = PAGES.includes(page) ? page : 'home';
+  $('searchInput').value = '';
+  hideSearch();
+  closeLightbox();
+  closeDrawer();
+
+  if (target === 'shop') shopFilter = opts.birdCategory || 'all';
+  if (target === 'tech') techFilter = opts.techCategory || 'all';
+  if (target === 'other') otherFilter = opts.otherCategory || 'all';
+
+  document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + target));
+  document.querySelectorAll('.bnav-item').forEach(b => {
+    const on = b.dataset.nav === target;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.drawer-links a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === target));
+
+  if (!fromHistory) {
+    try { history.pushState({ page: target }, '', '#/' + target); } catch (e) {}
+  }
+
+  if (target === 'shop') renderShop();
+  if (target === 'tech') renderTech();
+  if (target === 'other') renderOther();
+  if (target === 'gallery') renderGallery();
+  if (target === 'request') refreshWaLinks();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ==================== ORDER / REQUEST FORMS ==================== */
+function typeForPage(page) {
+  if (page === 'tech') return 'tech';
+  if (page === 'other') return 'other';
+  return 'bird';
+}
+function interestFor(type, cat) {
+  const map = {
+    bird:  { ducks:'Ducks', geese:'Geese', guineafowls:'Guineafowls', otherbirds:'Other Birds', poultry:'Poultry / Other Bird' },
+    tech:  { websites:'Website', apps:'App / System', systems:'App / System' },
+    other: { incubators:'Incubators & Equipment', vet:'Vet Supplies', accessories:'Accessories' }
+  };
+  const fallback = { bird:'Poultry / Other Bird', tech:'Website', other:'Incubators & Equipment' };
+  return (map[type] && map[type][cat]) || fallback[type] || 'Other';
+}
+function openOrder(type, name, cat) {
+  $('reqMessage').value = name || '';
+  $('reqInterest').value = interestFor(type, cat);
+  refreshWaLinks();
+  setModal($('requestModal'), true);
+}
+function orderFromProduct(kind, id) {
+  const item = (state[kind] || []).find(x => x.id === id);
+  if (!item) return;
+  const type = kind === 'farm' ? 'bird' : kind;
+  openOrder(type, item.name, item.cat);
+}
+function orderFromWish(id) {
+  const w = state.wishlist.find(x => x.id === id) || DEFAULTS.wishlist.find(x => x.id === id);
+  if (!w) return;
+  openOrder(typeForPage(w.page), w.title, w.filterKey);
+}
+function buildWaText(f) {
+  const lines = ['Hello NFK Birds Uganda, I would like to place an order / request.'];
+  if (f.name) lines.push('Name: ' + f.name);
+  if (f.phone) lines.push('Phone: ' + f.phone);
+  if (f.interest) lines.push('Interested in: ' + f.interest);
+  if (f.message) lines.push('Details: ' + f.message);
+  return lines.join('\n');
+}
+function readRequest(prefix) {
+  const v = id => ($(prefix + id) ? $(prefix + id).value.trim() : '');
+  return { name: v('Name'), phone: v('Phone'), interest: v('Interest'), message: v('Message') };
+}
+function refreshWaLinks() {
+  const m = $('modalWaBtn'), p = $('pageWaBtn');
+  if (m) m.href = waUrl(buildWaText(Object.assign(readRequest('req'), { interest: '' })));
+  if (p) p.href = waUrl(buildWaText(Object.assign(readRequest('pageReq'), { interest: '' })));
+}
+async function submitRequest(prefix, btn) {
+  const f = readRequest(prefix);
+  if (!f.name) { markInvalid($(prefix + 'Name')); toast('Please enter your name.', 'error'); return; }
+  if (!f.phone) { markInvalid($(prefix + 'Phone')); toast('Please enter your phone number.', 'error'); return; }
+
+  /* Open WhatsApp first, synchronously, so browsers do not block it */
+  openExternal(waUrl(buildWaText(f)));
+
+  busy(btn, true);
+  try {
+    await sb.insert(REQUESTS_TABLE, { id: uid(), name: f.name, phone: f.phone, interest: f.interest, message: f.message });
+    toast('Request sent. We will get back to you soon.', 'success');
+  } catch (e) {
+    toast('WhatsApp is open. Your request could not be saved online: ' + e.message, 'info');
+  } finally {
+    busy(btn, false);
+  }
+  try { localStorage.setItem(SENT_KEY, String(Number(localStorage.getItem(SENT_KEY) || 0) + 1)); } catch (e) {}
+  updateSentBadge();
+  ['Name', 'Phone', 'Message'].forEach(id => { if ($(prefix + id)) $(prefix + id).value = ''; });
+  if (prefix === 'req') setModal($('requestModal'), false);
+  refreshWaLinks();
+}
+function updateSentBadge() {
+  const badge = $('requestCountBadge');
+  if (!badge) return;
+  const n = Number(localStorage.getItem(SENT_KEY) || 0);
+  badge.textContent = n > 99 ? '99+' : String(n);
+  badge.classList.toggle('hidden', n === 0);
+}
+
+/* ==================== SEARCH ==================== */
+function runSearch(q) {
+  q = String(q || '').trim().toLowerCase();
+  const dd = $('searchDropdown');
+  if (!q) { hideSearch(); return; }
+  const groups = [['Birds & Poultry', 'farm'], ['Tech Services', 'tech'], ['Other Products', 'other']];
+  let html = '', total = 0;
+  groups.forEach(([title, key]) => {
+    const hits = state[key].filter(it =>
+      [it.name, it.desc, CAT_LABELS[it.cat] || it.cat].some(v => String(v || '').toLowerCase().includes(q))
+    ).slice(0, 6);
+    if (!hits.length) return;
+    total += hits.length;
+    html += '<div class="search-dropdown-group-title">' + title + '</div>' + hits.map(it => `
+      <button type="button" class="search-result-item" data-search-kind="${key}" data-search-id="${esc(it.id)}">
+        <img src="${esc(it.img)}" alt="" loading="lazy">
+        <span class="search-result-item-info"><strong>${esc(it.name)}</strong><span>${esc(it.price || '')}</span></span>
+      </button>`).join('');
+  });
+  dd.innerHTML = total ? html : '<div class="search-empty">No matching birds or products found.</div>';
+  dd.classList.add('show');
+}
+function openSearchResult(kind, id) {
+  const item = (state[kind] || []).find(x => x.id === id);
+  hideSearch();
+  if (!item) return;
+  if (kind === 'farm') navigateTo('shop', { birdCategory: item.cat });
+  else if (kind === 'tech') navigateTo('tech', { techCategory: item.cat });
+  else navigateTo('other', { otherCategory: item.cat });
+}
+function submitSearch() {
+  runSearch($('searchInput').value);
+  const first = $('searchDropdown').querySelector('[data-search-id]');
+  if (first) first.click();
+  else toast('No matching items found. Try another word.', 'info');
+}
+
+/* ==================== CATEGORY ==================== */
+function openCategory(id) {
+  const c = state.categories.find(x => x.id === id) || DEFAULTS.categories.find(x => x.id === id);
+  if (!c) return;
+  if (c.target === 'shop') navigateTo('shop', { birdCategory: c.filterKey || 'all' });
+  else if (c.target === 'tech') navigateTo('tech', { techCategory: c.filterKey || 'all' });
+  else if (c.target === 'other') navigateTo('other', { otherCategory: c.filterKey || 'all' });
+  else navigateTo(c.target || 'home');
+}
+
+/* ==================== GALLERY LIGHTBOX (WIDE VIEW) ==================== */
+function openLightbox(i) {
+  const items = galleryItems();
+  if (!items.length) return;
+  lb.index = ((i % items.length) + items.length) % items.length;
+  const g = items[lb.index];
+  const img = $('lightboxImg');
+  img.src = g.img || FALLBACK_IMG;
+  img.alt = g.title || 'Gallery photo';
+  $('lightboxCap').innerHTML = esc(g.title || '') + (g.caption ? '<span>' + esc(g.caption) + '</span>' : '');
+  $('lightboxCount').textContent = (lb.index + 1) + ' / ' + items.length;
+  $('lightbox').classList.add('show');
+  syncScrollLock();
+}
+function closeLightbox() {
+  $('lightbox').classList.remove('show');
+  syncScrollLock();
+}
+function stepLightbox(dir) { openLightbox(lb.index + dir); }
+
+/* ==================== INSTALL APP ==================== */
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function installStepsHtml() {
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    return '<h4><i class="fas fa-mobile-screen"></i> Install on iPhone / iPad</h4>' +
+      '<ol><li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>' +
+      '<li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>' +
+      '<li>Tap <strong>Add</strong>. The NFK Birds app appears on your home screen.</li></ol>';
+  }
+  if (/Android/i.test(ua)) {
+    return '<h4><i class="fas fa-mobile-screen"></i> Install on Android</h4>' +
+      '<ol><li>Tap the <strong>⋮</strong> menu in your browser.</li>' +
+      '<li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>' +
+      '<li>Tap <strong>Install</strong>. The NFK Birds app appears on your home screen.</li></ol>';
+  }
+  return '<h4><i class="fas fa-computer"></i> Install on your device</h4>' +
+    '<ol><li>Open your browser menu (⋮ or ⋯).</li>' +
+    '<li>Choose <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</li>' +
+    '<li>Confirm. The NFK Birds app will be added to your device.</li></ol>';
+}
+/* Shown on every visit (and from the menu) until the app is installed */
+function showInstallPrompt() {
+  if (isStandalone()) return;
+  $('installSteps').innerHTML = installStepsHtml();
+  $('installSteps').style.display = deferredPrompt ? 'none' : '';
+  $('installNowBtn').style.display = deferredPrompt ? '' : 'none';
+  setModal($('installModal'), true);
+}
+function injectManifest(brand) {
+  try {
+    const manifest = {
+      name: 'NFK Birds Uganda', short_name: 'NFK Birds',
+      description: 'Trusted breeds, happy farm. Ducks, geese, guineafowls, other birds, poultry and digital solutions.',
+      start_url: '.', scope: '.', display: 'standalone', orientation: 'portrait',
+      background_color: '#0A0A0A', theme_color: '#E5B83B',
+      icons: [
+        { src: brand, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: brand, sizes: '512x512', type: 'image/png', purpose: 'any' }
+      ]
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+    let link = document.querySelector('link[rel="manifest"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link); }
+    link.href = url;
+    if (manifestUrl) URL.revokeObjectURL(manifestUrl);
+    manifestUrl = url;
+    let apple = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); }
+    apple.href = brand;
+    [['theme-color', '#E5B83B'], ['apple-mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', 'NFK Birds']].forEach(([n, c]) => {
+      let m = document.querySelector('meta[name="' + n + '"]');
+      if (!m) { m = document.createElement('meta'); m.name = n; document.head.appendChild(m); }
+      m.content = c;
+    });
+  } catch (e) {}
+}
+
+/* ==================== WHITE BACKGROUND (drawer button) ==================== */
+function applyLightMode(on) {
+  document.body.classList.toggle('light-mode', !!on);
+  const b = $('drawerBgToggle');
+  if (b) b.setAttribute('aria-pressed', String(!!on));
+  const l = $('drawerBgLabel');
+  if (l) l.textContent = on ? 'Back to dark background' : 'Change background to white';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = on ? '#FFFFFF' : '#E5B83B';
+}
+function toggleLightMode() {
+  const on = !document.body.classList.contains('light-mode');
+  applyLightMode(on);
+  try { localStorage.setItem(BG_KEY, on ? '1' : '0'); } catch (e) {}
+  closeDrawer();
+  toast(on ? 'Background changed to white.' : 'Background changed to dark.', 'success');
+}
+
+/* ==================== TOAST / CONFIRM ==================== */
+function askConfirm(title, text, okLabel) {
+  return new Promise(resolve => {
+    if (confirmResolve) confirmResolve(false);
+    $('confirmTitle').textContent = title;
+    $('confirmText').textContent = text;
+    $('confirmOkBtn').textContent = okLabel || 'Delete';
+    confirmResolve = resolve;
+    setModal($('confirmModal'), true);
+  });
+}
+function answerConfirm(v) {
+  const r = confirmResolve;
+  confirmResolve = null;
+  setModal($('confirmModal'), false);
+  if (r) r(v);
+}
+
+/* ==================== ADMIN: AUTH ==================== */
+function openAdminEntry() {
+  if (sb.signedIn()) { openAdmin(); return; }
+  let saved = ADMIN_EMAIL;
+  try { saved = localStorage.getItem(ADMIN_EMAIL_KEY) || ADMIN_EMAIL; } catch (e) {}
+  $('adminEmailInput').value = saved;
+  $('adminPassInput').value = '';
+  setModal($('passwordModal'), true);
+  setTimeout(() => ($('adminEmailInput').value ? $('adminPassInput') : $('adminEmailInput')).focus(), 150);
+}
+async function unlockAdmin(btn) {
+  const email = $('adminEmailInput').value.trim().toLowerCase();
+  const pass = $('adminPassInput').value;
+  if (!email) { markInvalid($('adminEmailInput')); toast('Enter the admin email.', 'error'); return; }
+  if (!pass) { markInvalid($('adminPassInput')); toast('Enter the admin password.', 'error'); return; }
+  busy(btn, true);
+  try {
+    await sb.signIn(email, pass);
+    try { localStorage.setItem(ADMIN_EMAIL_KEY, email); } catch (e) {}
+    $('adminPassInput').value = '';
+    busy(btn, false);
+    setModal($('passwordModal'), false);
+    openAdmin();
+  } catch (e) {
+    busy(btn, false);
+    markInvalid($('adminPassInput'));
+    toast(e.message, 'error');
+  }
+}
+function openAdmin() {
+  renderAllAdmin();
+  setModal($('adminModal'), true);
+  loadRequests();
+}
+function signOutAdmin() {
+  sb.clear();
+  setModal($('adminModal'), false);
+  toast('You have signed out.', 'success');
+}
+
+/* ==================== ADMIN: FORM HELPERS ==================== */
+function readForm(key) {
+  const out = {};
+  Object.entries(FORMS[key].f).forEach(([field, id]) => {
+    const el = $(id);
+    out[field] = el ? el.value.trim() : '';
+  });
+  return out;
+}
+function showPreview(key, src) {
+  const cfg = FORMS[key];
+  if (!cfg.prev) return;
+  const wrap = $(cfg.prev), img = $(cfg.prevImg);
+  if (!wrap || !img) return;
+  wrap.style.display = src ? '' : 'none';
+  img.src = src || '';
+}
+function clearForm(key) {
+  const cfg = FORMS[key];
+  Object.values(cfg.f).forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = '';
+  });
+  if (cfg.file && $(cfg.file)) $(cfg.file).value = '';
+  showPreview(key, '');
+  editing[key] = null;
+  $(cfg.title).textContent = cfg.addTitle;
+  $(cfg.save).innerHTML = '<i class="fas fa-plus"></i> ' + cfg.addLabel;
+  if ($(cfg.cancel)) $(cfg.cancel).style.display = 'none';
+}
+function fillForm(key, id) {
+  const cfg = FORMS[key];
+  const it = state[key].find(x => x.id === id);
+  if (!it) return;
+  editing[key] = id;
+  Object.entries(cfg.f).forEach(([field, elId]) => {
+    const el = $(elId);
+    if (el) el.value = it[field] == null ? '' : it[field];
+  });
+  showPreview(key, it.img || '');
+  $(cfg.title).textContent = cfg.editTitle;
+  $(cfg.save).innerHTML = '<i class="fas fa-check"></i> Save Changes';
+  if ($(cfg.cancel)) $(cfg.cancel).style.display = '';
+  $(Object.values(cfg.f)[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function renderAdminList(key) {
+  const cfg = FORMS[key];
+  const list = $(cfg.list);
+  if (!list) return;
+  list.innerHTML = state[key].map(it => `
+    <div class="admin-item">
+      ${cfg.noImage ? '' : `<img class="admin-item-thumb" src="${esc(it.img)}" alt="" style="${cfg.round ? 'border-radius:50%' : ''}">`}
+      <div class="admin-item-info" style="flex:1;min-width:0;">
+        <strong>${esc(it[cfg.primary])}</strong>
+        <span>${esc(cfg.sub(it))}</span>
+      </div>
+      <div class="admin-item-actions">
+        ${cfg.starable ? `<button type="button" class="icon-mini star${it.featured ? ' active' : ''}" data-act="star" data-key="${key}" data-id="${esc(it.id)}" aria-label="Feature" title="Feature"><i class="fas fa-star"></i></button>` : ''}
+        <button type="button" class="icon-mini" data-act="edit" data-key="${key}" data-id="${esc(it.id)}" aria-label="Edit" title="Edit"><i class="fas fa-pen"></i></button>
+        <button type="button" class="icon-mini del" data-act="del" data-key="${key}" data-id="${esc(it.id)}" aria-label="Delete" title="Delete"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('') || `<div class="admin-empty">${esc(cfg.emptyText)}</div>`;
+}
+function renderAllAdmin() {
+  Object.keys(FORMS).forEach(renderAdminList);
+  renderRequests();
+}
+
+/* ==================== ADMIN: SAVE / EDIT / DELETE ==================== */
+async function saveForm(key, btn) {
+  const cfg = FORMS[key];
+  const v = readForm(key);
+  if (!v[cfg.required]) {
+    markInvalid($(cfg.f[cfg.required]));
+    toast('Please fill in the ' + cfg.required + ' field.', 'error');
+    return;
+  }
+  const existing = editing[key] ? state[key].find(x => x.id === editing[key]) : null;
+  const fileEl = cfg.file ? $(cfg.file) : null;
+  const file = fileEl && fileEl.files && fileEl.files[0];
+  if (!cfg.noImage && cfg.imgRequired && !file && !v.img && !(existing && existing.img)) {
+    markInvalid($(cfg.f.img));
+    toast('Add an image URL or upload an image.', 'error');
+    return;
+  }
+  if (file && file.size > 5 * 1024 * 1024) { toast('That image is too large. Maximum size is 5 MB.', 'error'); return; }
+
+  busy(btn, true);
+  try {
+    if (file) v.img = await sb.upload(file, cfg.folder);
+    if (!v.img && existing) v.img = existing.img;
+    const item = Object.assign({ id: existing ? existing.id : uid(), featured: existing ? !!existing.featured : false }, v);
+    const token = await sb.token();
+    await sb.upsert(cfg.table, [pickRow(key, item)], token);
+    if (existing) Object.assign(existing, item); else state[key].push(item);
+    saveCache();
+    busy(btn, false);
+    renderAdminList(key);
+    renderPublic(key);
+    clearForm(key);
+    toast(existing ? 'Changes saved.' : 'Added successfully.', 'success');
+  } catch (e) {
+    busy(btn, false);
+    toast(e.message, 'error');
+  }
+}
+async function toggleStar(key, id) {
+  const it = state[key].find(x => x.id === id);
+  if (!it) return;
+  const next = Object.assign({}, it, { featured: !it.featured });
+  try {
+    const token = await sb.token();
+    await sb.upsert(FORMS[key].table, [pickRow(key, next)], token);
+    it.featured = next.featured;
+    saveCache();
+    renderAdminList(key);
+    toast(it.featured ? 'Marked as featured.' : 'Removed from featured.', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+async function deleteItem(key, id) {
+  const cfg = FORMS[key];
+  if (cfg.minKeep && state[key].length <= cfg.minKeep) {
+    toast('You need to keep at least one item in this list.', 'error');
+    return;
+  }
+  const ok = await askConfirm('Delete this item?', 'It will be removed from the website permanently.', 'Delete');
+  if (!ok) return;
+  try {
+    const token = await sb.token();
+    await sb.remove(cfg.table, id, token);
+    state[key] = state[key].filter(x => x.id !== id);
+    if (editing[key] === id) clearForm(key);
+    saveCache();
+    renderAdminList(key);
+    renderPublic(key);
+    toast('Deleted.', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+/* ==================== ADMIN: REQUESTS ==================== */
+async function loadRequests() {
+  const list = $('adminRequestList');
+  list.innerHTML = '<div class="admin-empty"><i class="fas fa-spinner fa-spin"></i> Loading requests…</div>';
+  try {
+    const token = await sb.token();
+    state.requests = arr(await sb.req('GET', SUPABASE_URL + '/rest/v1/' + REQUESTS_TABLE + '?select=*&order=created_at.desc', { token }));
+    renderRequests();
+  } catch (e) {
+    list.innerHTML = '<div class="admin-empty">' + esc(e.message) + '</div>';
+  }
+}
+function renderRequests() {
+  const list = $('adminRequestList');
+  if (!list) return;
+  list.innerHTML = state.requests.length ? state.requests.map(r => `
+    <div class="admin-item">
+      <div class="admin-item-info" style="flex:1;min-width:0;">
+        <strong>${esc(r.name)} · ${esc(r.phone)}</strong>
+        <span>${esc(r.interest || '')}${r.message ? ' — ' + esc(r.message) : ''}</span>
+        <span style="display:block;font-size:10px;color:var(--muted-2);">${r.created_at ? esc(new Date(r.created_at).toLocaleString()) : ''}</span>
+      </div>
+      <div class="admin-item-actions">
+        <button type="button" class="icon-mini del" data-act="req-del" data-id="${esc(r.id)}" aria-label="Delete request" title="Delete"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('') : '<div class="admin-empty">No requests yet.</div>';
+}
+async function deleteRequest(id) {
+  const ok = await askConfirm('Delete this request?', 'This request will be removed from the database.', 'Delete');
+  if (!ok) return;
+  try {
+    const token = await sb.token();
+    await sb.remove(REQUESTS_TABLE, id, token);
+    state.requests = state.requests.filter(r => r.id !== id);
+    renderRequests();
+    toast('Request deleted.', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+/* ==================== ADMIN: SETTINGS ==================== */
+function setStatus(msg, ok) {
+  const el = $('sbStatus');
+  el.textContent = msg;
+  el.className = 'sb-status' + (ok === true ? ' ok' : ok === false ? ' err' : '');
+}
+async function testConnection(btn) {
+  busy(btn, true);
+  setStatus('Checking the connection…');
+  try {
+    arr(await sb.select(SETTINGS_TABLE, 'select=key&limit=1'));
+    setStatus('✓ Connected to Supabase. Website content is reachable.', true);
+  } catch (e) {
+    setStatus('✗ ' + e.message, false);
+  } finally { busy(btn, false); }
+}
+async function restoreStarter(btn) {
+  const ok = await askConfirm('Load starter items?', 'This adds the starter birds, services, products, slides, categories, wishlist, gallery and notes to your database. Items with the same ID are replaced.', 'Load');
+  if (!ok) return;
+  busy(btn, true);
+  try {
+    const token = await sb.token();
+    for (const k of Object.keys(TABLES)) {
+      await sb.upsert(TABLES[k], clone(DEFAULTS[k]).map(r => pickRow(k, r)), token);
+    }
+    await loadRemote();
+    renderAll();
+    renderAllAdmin();
+    toast('Starter items loaded.', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+  finally { busy(btn, false); }
+}
+async function saveLogo(kind, btn) {
+  const key = kind === 'splash' ? 'splashLogo' : 'brandLogo';
+  const urlEl = $(kind === 'splash' ? 'urlSplashLogo' : 'urlBrandLogo');
+  const fileEl = $(kind === 'splash' ? 'uploadSplashLogo' : 'uploadBrandLogo');
+  const file = fileEl.files && fileEl.files[0];
+  busy(btn, true);
+  try {
+    let value = urlEl.value.trim();
+    if (file) value = await sb.upload(file, 'logos');
+    if (!value) throw new Error('Paste an image URL or choose a file first.');
+    const token = await sb.token();
+    await sb.upsert(SETTINGS_TABLE, [{ key, value }], token);
+    state.settings[key] = value;
+    saveCache();
+    renderLogos();
+    if (kind === 'brand') injectManifest(value);
+    urlEl.value = '';
+    fileEl.value = '';
+    toast('Logo updated.', 'success');
+  } catch (e) { toast(e.message, 'error'); }
+  finally { busy(btn, false); }
+}
+
+/* ==================== CLICK DELEGATION (every button) ==================== */
+document.addEventListener('click', function (e) {
+  const t = e.target;
+  let el;
+
+  if ((el = t.closest('[data-nav]'))) { e.preventDefault(); navigateTo(el.dataset.nav); return; }
+  if ((el = t.closest('[data-fb-social]'))) { e.preventDefault(); toast('Our ' + el.dataset.fbSocial + ' page is coming soon. Call ' + CALL_NUMBER + ' meanwhile.', 'info'); return; }
+  if ((el = t.closest('[data-pill]'))) { setFilter(el.dataset.group, el.dataset.pill); return; }
+  if ((el = t.closest('[data-fav]'))) { toggleFav(el.dataset.fav); return; }
+  if ((el = t.closest('[data-order]'))) { orderFromProduct(el.dataset.order, el.dataset.id); return; }
+  if ((el = t.closest('[data-wish]'))) { orderFromWish(el.dataset.wish); return; }
+  if ((el = t.closest('[data-cat]'))) { openCategory(el.dataset.cat); return; }
+  if ((el = t.closest('[data-gallery]'))) { openLightbox(Number(el.dataset.gallery)); return; }
+  if ((el = t.closest('[data-slide-order]'))) {
+    const s = hero.slides[Number(el.dataset.slideOrder)];
+    if (s) openOrder(typeForPage(s.page), s.title, s.filterKey);
+    return;
+  }
+  if ((el = t.closest('[data-slide-view]'))) {
+    const s = hero.slides[Number(el.dataset.slideView)];
+    if (s) {
+      const page = PAGES.includes(s.page) ? s.page : 'shop';
+      if (page === 'shop') navigateTo('shop', { birdCategory: s.filterKey || 'all' });
+      else if (page === 'tech') navigateTo('tech', { techCategory: s.filterKey || 'all' });
+      else if (page === 'other') navigateTo('other', { otherCategory: s.filterKey || 'all' });
+      else navigateTo(page);
+    }
+    return;
+  }
+  if ((el = t.closest('[data-slide-step]'))) { showSlide(hero.index + Number(el.dataset.slideStep)); return; }
+  if ((el = t.closest('[data-slide-thumb]'))) { showSlide(Number(el.dataset.slideThumb)); return; }
+  if ((el = t.closest('[data-search-kind]'))) { openSearchResult(el.dataset.searchKind, el.dataset.searchId); return; }
+  if ((el = t.closest('[data-act]'))) {
+    const act = el.dataset.act, key = el.dataset.key, id = el.dataset.id;
+    if (act === 'edit') fillForm(key, id);
+    else if (act === 'del') deleteItem(key, id);
+    else if (act === 'star') toggleStar(key, id);
+    else if (act === 'req-del') deleteRequest(id);
+    return;
+  }
+  if (!t.closest('.search-wrap')) hideSearch();
+});
+
+/* ==================== INIT ==================== */
+function bindForms() {
+  Object.keys(FORMS).forEach(key => {
+    const cfg = FORMS[key];
+    const save = $(cfg.save), cancel = $(cfg.cancel);
+    if (save) save.addEventListener('click', () => saveForm(key, save));
+    if (cancel) cancel.addEventListener('click', () => clearForm(key));
+    if (cfg.file && $(cfg.file)) {
+      $(cfg.file).addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) showPreview(key, URL.createObjectURL(f));
+      });
+    }
+    if (cfg.f.img && $(cfg.f.img)) {
+      $(cfg.f.img).addEventListener('input', e => showPreview(key, e.target.value.trim()));
+    }
+  });
+}
+
+function bindEvents() {
+  /* Header and drawer */
+  $('menuBtn').addEventListener('click', openDrawer);
+  $('drawerClose').addEventListener('click', closeDrawer);
+  $('drawerOverlay').addEventListener('click', closeDrawer);
+  $('topNoteBtn').addEventListener('click', () => navigateTo('noteboard'));
+  $('topRequestBtn').addEventListener('click', () => navigateTo('request'));
+  $('footerLogoTrigger').addEventListener('click', () => navigateTo('home'));
+  $('curatedRequestLink').addEventListener('click', () => navigateTo('request'));
+  $('splashSkipBtn').addEventListener('click', () => finishSplash());
+  $('drawerInstall').addEventListener('click', () => { closeDrawer(); showInstallPrompt(); });
+
+  /* Logo: one tap goes home; 13 quick taps open the admin login */
+  let taps = 0, tapTimer = null;
+  $('logoTrigger').addEventListener('click', () => {
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { taps = 0; }, 1500);
+    if (taps >= 13) { taps = 0; openAdminEntry(); }
+    else if (taps === 1) setTimeout(() => { if (taps === 1) { taps = 0; navigateTo('home'); } }, 320);
+  });
+
+  /* Search */
+  $('searchInput').addEventListener('input', e => runSearch(e.target.value));
+  $('searchInput').addEventListener('focus', e => { if (e.target.value.trim()) runSearch(e.target.value); });
+  $('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitSearch(); } });
+  $('searchGoBtn').addEventListener('click', submitSearch);
+
+  /* Gallery lightbox */
+  $('lightboxBack').addEventListener('click', closeLightbox);
+  $('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+  $('lightboxNext').addEventListener('click', () => stepLightbox(1));
+  $('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox' || e.target.id === 'lightboxStage') closeLightbox(); });
+  let sx = 0, sy = 0;
+  $('lightboxStage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('lightboxStage').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* Hero slider: pause while touched or hovered, swipe to change slide */
+  const stage = $('nfxStage');
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hero.paused = true; });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hero.paused = false; });
+  let tx = 0, ty = 0;
+  stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; hero.paused = true; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    hero.paused = false;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) showSlide(hero.index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* Order / request modal */
+  $('requestModalClose').addEventListener('click', () => setModal($('requestModal'), false));
+  $('requestModal').addEventListener('click', e => { if (e.target.id === 'requestModal') setModal($('requestModal'), false); });
+  $('submitRequestBtn').addEventListener('click', e => submitRequest('req', e.currentTarget));
+  $('submitPageReqBtn').addEventListener('click', e => submitRequest('pageReq', e.currentTarget));
+  $('pageRequestForm').addEventListener('submit', e => e.preventDefault());
+  ['reqName', 'reqPhone', 'reqInterest', 'reqMessage', 'pageReqName', 'pageReqPhone', 'pageReqInterest', 'pageReqMessage']
+    .forEach(id => { $(id).addEventListener('input', refreshWaLinks); $(id).addEventListener('change', refreshWaLinks); });
+
+  /* Confirm */
+  $('confirmOkBtn').addEventListener('click', () => answerConfirm(true));
+  $('confirmCancelBtn').addEventListener('click', () => answerConfirm(false));
+  $('confirmModal').addEventListener('click', e => { if (e.target.id === 'confirmModal') answerConfirm(false); });
+
+  /* Install */
+  $('installClose').addEventListener('click', () => setModal($('installModal'), false));
+  $('installLaterBtn').addEventListener('click', () => setModal($('installModal'), false));
+  $('installModal').addEventListener('click', e => { if (e.target.id === 'installModal') setModal($('installModal'), false); });
+  $('installNowBtn').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    if (!deferredPrompt) { toast('Follow the steps above to add the app to your home screen.', 'info'); return; }
+    busy(btn, true);
+    try {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice && choice.outcome === 'accepted') setModal($('installModal'), false);
+    } catch (err) { /* user dismissed */ }
+    busy(btn, false);
+  });
+
+  $('drawerBgToggle').addEventListener('click', toggleLightMode);
+  $('adminEmailInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('adminPassInput').focus(); } });
+
+  /* Admin login */
+  $('unlockAdminBtn').addEventListener('click', e => unlockAdmin(e.currentTarget));
+  $('adminPassInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlockAdmin($('unlockAdminBtn')); });
+  $('cancelPassBtn').addEventListener('click', () => setModal($('passwordModal'), false));
+  $('passwordModal').addEventListener('click', e => { if (e.target.id === 'passwordModal') setModal($('passwordModal'), false); });
+
+  /* Admin panel */
+  $('closeAdminBtn').addEventListener('click', () => setModal($('adminModal'), false));
+  $('adminCloseBtn').addEventListener('click', () => setModal($('adminModal'), false));
+  $('signOutBtn').addEventListener('click', signOutAdmin);
+  $('adminModal').addEventListener('click', e => { if (e.target.id === 'adminModal') setModal($('adminModal'), false); });
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.admin-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tab.dataset.pane));
+      if (tab.dataset.pane === 'requests') loadRequests();
+    });
+  });
+  $('refreshRequestsBtn').addEventListener('click', e => { busy(e.currentTarget, true); loadRequests().finally(() => busy(e.currentTarget, false)); });
+  $('testConnBtn').addEventListener('click', e => testConnection(e.currentTarget));
+  $('restoreStarterBtn').addEventListener('click', e => restoreStarter(e.currentTarget));
+  $('saveSplashLogoBtn').addEventListener('click', e => saveLogo('splash', e.currentTarget));
+  $('saveBrandLogoBtn').addEventListener('click', e => saveLogo('brand', e.currentTarget));
+
+  /* Escape closes the top-most layer; arrows move through the gallery */
+  document.addEventListener('keydown', e => {
+    const lightboxOpen = $('lightbox').classList.contains('show');
+    if (lightboxOpen) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+      return;
+    }
+    if (e.key === 'Escape') {
+      const open = [...document.querySelectorAll('.modal.show')].pop();
+      if (open) {
+        if (open.id === 'confirmModal') answerConfirm(false);
+        else setModal(open, false);
+        return;
+      }
+      if ($('drawer').classList.contains('open')) closeDrawer();
+      hideSearch();
+    }
+  });
+
+  /* Refresh content when the visitor comes back to the tab */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPublic(false); });
+  window.addEventListener('online', () => refreshPublic(true));
+
+  /* Browser back/forward */
+  window.addEventListener('popstate', () => {
+    if ($('lightbox').classList.contains('show')) { closeLightbox(); return; }
+    const h = (location.hash || '').replace('#/', '');
+    navigateTo(PAGES.includes(h) ? h : 'home', {}, true);
+  });
+
+  /* Install app event */
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if ($('installModal').classList.contains('show')) {
+      $('installNowBtn').style.display = '';
+      $('installSteps').style.display = 'none';
+    }
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    setModal($('installModal'), false);
+    toast('NFK Birds app installed. Find it on your home screen.', 'success');
+  });
+}
+
+/* Splash: shown on entry, then the install prompt is shown again on every visit */
+let splashDone = false;
+function finishSplash() {
+  if (splashDone) return;
+  splashDone = true;
+  const splash = $('welcomeSplash');
+  splash.classList.add('hide');
+  setTimeout(() => splash.remove(), 900);
+  setTimeout(showInstallPrompt, 700);
+}
+
+function init() {
+  /* Always start on the homepage, whatever the address bar says */
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { favs = new Set(); }
+
+  /* Show saved content immediately (fast), then refresh from Supabase */
+  loadCache();
+  renderLogos();
+  injectManifest(state.settings.brandLogo || DEFAULT_BRAND_LOGO);
+  applyLightMode(localStorage.getItem(BG_KEY) === '1');
+  bindForms();
+  bindEvents();
+  renderAll();
+  navigateTo('home', {}, true);
+  startHeroTimer();
+
+  const autoEnd = setTimeout(finishSplash, 5000);
+  $('splashSkipBtn').addEventListener('click', () => clearTimeout(autoEnd));
+
+  loadRemote()
+    .then(() => renderAll())
+    .catch(e => console.warn('[NFK] Showing saved content. Server not reachable:', e.message));
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+window.NFK = { navigateTo, toast };
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
